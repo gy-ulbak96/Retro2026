@@ -12,13 +12,13 @@
 | 일 | 비버 | beaver |
 | 공부 | 부엉이 | owl |
 | 관계 | 강아지 | dog |
-| 취미 | 수달 | otter |
+| 취미 | 앵무새 | parrot |
 | 휴식 | 고양이 | cat |
 | 돈 | 다람쥐 | squirrel |
 | 도전 | 펭귄 | penguin |
 
 ## body/ — 몸 (8개)
-`rabbit.png` `beaver.png` `owl.png` `dog.png` `otter.png` `cat.png` `squirrel.png` `penguin.png`
+`rabbit.png` `beaver.png` `owl.png` `dog.png` `parrot.png` `cat.png` `squirrel.png` `penguin.png`
 몸, 귀, 꼬리, 발, 왼팔, 무늬. 눈·코·입은 넣지 않아요.
 
 ## face/<동물>/ — 표정 (동물마다 6개)
