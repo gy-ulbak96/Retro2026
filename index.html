@@ -317,11 +317,12 @@ const BG={star:['별',`<polygon points="${stp}"/>`],cloud:['구름','<path d="M2
 const DEFP={건강:'dumbbell',일:'laptop',공부:'book',관계:'heart',취미:'yarn',휴식:'coffee',돈:'coin',도전:'flag'};
 /* ── 그림 파일 설정 ── 주제별 동물을 바꾸려면 여기만 고치면 돼요 */
 const AID={건강:'rabbit',일:'beaver',공부:'owl',관계:'dog',취미:'parrot',휴식:'cat',돈:'squirrel',도전:'penguin'};
-const IP={body:a=>`images/body/${a}.png`,face:(a,f)=>`images/face/${a}/${f}.png`,hand:a=>`images/hand/${a}.png`,prop:p=>`images/prop/${p}.png`,bg:b=>`images/bg/${b}.png`};
+const IP={body:a=>`images/body/${a}.png`,face:(a,f)=>`images/face/${a}/${f}.png`,hand:a=>`images/hand/${a}.png`,prop:p=>`images/prop/${p}.png`,propbg:p=>`images/propbg/${p}.png`,bg:b=>`images/bg/${b}.png`};
 const HAS=new Set(),DATA={};
 const img=p=>`<image href="${DATA[p]||p}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>`;
 const chr=(t,face,prop,bg)=>{const A=ANI[t]||ANI.관계,c=A.c,id=AID[t]||'dog';face=FACE[face]?face:'smile';const pid=prop==='none'?null:(PR[prop]?prop:DEFP[t]);const ft=A.feet||'#f4b6b0';const L=(p,fb)=>HAS.has(p)?img(p):fb;
- const bgL=bg&&BG[bg]?L(IP.bg(bg),`<g fill="${COL[t]||'#ccc'}" opacity=".3">${BG[bg][1]}</g>`):'';
+ const pbg=pid&&HAS.has(IP.propbg(pid))?img(IP.propbg(pid)):'';
+ const bgL=pbg?pbg:bg&&BG[bg]?L(IP.bg(bg),`<g fill="${COL[t]||'#ccc'}" opacity=".3">${BG[bg][1]}</g>`):'';
  const bodyL=L(IP.body(id),`${A.back}<ellipse cx="40" cy="90" rx="6.5" ry="4" fill="${ft}" ${OL}/><ellipse cx="60" cy="90" rx="6.5" ry="4" fill="${ft}" ${OL}/><path d="M50 21C70 21 80 35 82 51c2 14 4 21 2 29-2 8-14 10-34 10S18 88 16 80c-2-8 0-15 2-29 2-16 12-30 32-30z" fill="${c}" ${OL}/>${A.front}<ellipse cx="15" cy="64" rx="7" ry="5" transform="rotate(-25 15 64)" fill="${c}" ${OL}/>`);
  const faceL=L(IP.face(id,face),`<ellipse cx="31" cy="57" rx="5" ry="3" fill="#f4a7a0" opacity=".55"/><ellipse cx="69" cy="57" rx="5" ry="3" fill="#f4a7a0" opacity=".55"/>${FACE[face][1]}${(MOUTH[id]||MOUTH.cat)[MT[face]]}`);
  const propL=pid?L(IP.prop(pid),`<g transform="translate(62,58) scale(1.1)">${PR[pid][1]}</g>`):'';
@@ -697,7 +698,7 @@ async function snap(k,btn){
 function preview(url){const d=document.createElement('div');d.id='pv';d.className='pv';d.innerHTML=`<div><img alt="저장할 이미지"><p>이미지를 길게 누르거나(휴대폰) 오른쪽 클릭해서 저장하세요.</p><button class="btn" id="pvClose">닫기</button></div>`;d.querySelector('img').src=url;document.body.appendChild(d)}
 
 /* 그림 파일 확인: images 폴더에 있는 파일만 그림으로 바꿔 그려요 */
-{const ps=[];Object.values(AID).forEach(a=>{ps.push(IP.body(a),IP.hand(a));Object.keys(FACE).forEach(f=>ps.push(IP.face(a,f)))});Object.keys(PR).forEach(p=>ps.push(IP.prop(p)));Object.keys(BG).forEach(b=>ps.push(IP.bg(b)));
+{const ps=[];Object.values(AID).forEach(a=>{ps.push(IP.body(a),IP.hand(a));Object.keys(FACE).forEach(f=>ps.push(IP.face(a,f)))});Object.keys(PR).forEach(p=>ps.push(IP.prop(p),IP.propbg(p)));Object.keys(BG).forEach(b=>ps.push(IP.bg(b)));
  let tm=0;const redraw=()=>{clearTimeout(tm);tm=setTimeout(()=>{$('tower').innerHTML=[[0],[1,2],[3,4],[5,6,7]].map(r=>'<div>'+r.map(i=>chr(TOP[i])).join('')+'</div>').join('');if(step===4&&R)renderRes()},250)};
  ps.forEach(p=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);DATA[p]=c.toDataURL('image/png')}catch(e){}HAS.add(p);redraw()};im.src=p})}
 /* restore */
