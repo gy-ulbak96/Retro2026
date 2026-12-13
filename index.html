@@ -325,7 +325,7 @@ const chr=(t,face,prop,bg)=>{const A=ANI[t]||ANI.관계,c=A.c,id=AID[t]||'dog';f
  const bodyL=L(IP.body(id),`${A.back}<ellipse cx="40" cy="90" rx="6.5" ry="4" fill="${ft}" ${OL}/><ellipse cx="60" cy="90" rx="6.5" ry="4" fill="${ft}" ${OL}/><path d="M50 21C70 21 80 35 82 51c2 14 4 21 2 29-2 8-14 10-34 10S18 88 16 80c-2-8 0-15 2-29 2-16 12-30 32-30z" fill="${c}" ${OL}/>${A.front}<ellipse cx="15" cy="64" rx="7" ry="5" transform="rotate(-25 15 64)" fill="${c}" ${OL}/>`);
  const faceL=L(IP.face(id,face),`<ellipse cx="31" cy="57" rx="5" ry="3" fill="#f4a7a0" opacity=".55"/><ellipse cx="69" cy="57" rx="5" ry="3" fill="#f4a7a0" opacity=".55"/>${FACE[face][1]}${(MOUTH[id]||MOUTH.cat)[MT[face]]}`);
  const propL=pid?L(IP.prop(pid),`<g transform="translate(62,58) scale(1.1)">${PR[pid][1]}</g>`):'';
- const handL=L(IP.hand(id),`<ellipse cx="82" cy="68" rx="6.5" ry="5" transform="rotate(20 82 68)" fill="${c}" ${OL}/>`);
+ const handL=HAS.has(IP.body(id))&&!HAS.has(IP.hand(id))?'':L(IP.hand(id),`<ellipse cx="82" cy="68" rx="6.5" ry="5" transform="rotate(20 82 68)" fill="${c}" ${OL}/>`);
  return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(A.n)} 캐릭터">${bgL}${bodyL}${faceL}${propL}${handL}</svg>`};
 
 const tint=(h,p)=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(v*p+255*(1-p)));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
