@@ -36,23 +36,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable
 .kick{font:13px/1 "NeoDunggeunmo",monospace;letter-spacing:.16em;color:#9a8e7c;margin:0 0 14px}
 .hero h1{font-family:"Dancing Peoples Web",Jua,sans-serif;font-size:clamp(48px,14vw,66px);line-height:1.02;color:#2e2a26;margin:0}
 .hero #heroP{color:#5d564d;font-size:15.5px;line-height:1.65;margin:14px auto 0;max-width:21em}
-.got{list-style:none;padding:0;margin:18px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:300px}
-.got li{font:700 13.5px/1 "A2Z",sans-serif;color:#3d3833;padding:9px 6px;border-radius:999px;background:#f9c9c0}
-.got li:nth-child(2){background:#d9cff7}.got li:nth-child(3){background:#c4ead8}.got li:nth-child(4){background:#fbe3a6}
-.tower{display:flex;flex-direction:column;align-items:center;margin:26px auto 18px;padding-bottom:14px;border-bottom:1.5px dashed #d6cbb6;max-width:320px}
-.tower div{display:flex;justify-content:center;margin-top:-12px}
-.tower svg{width:clamp(56px,17vw,78px);height:auto}
+.got{list-style:none;padding:0;margin:26px auto 0;width:max-content;max-width:100%;text-align:left}
+.got li{display:flex;align-items:center;gap:12px;font:700 17px/1.3 "A2Z",sans-serif;color:#3d3833;padding:7px 0}
+.got .ck{width:26px;height:26px;flex:none}
+.got li:nth-child(2) .ck{transform:rotate(-3deg)}.got li:nth-child(3) .ck{transform:rotate(2deg)}.got li:nth-child(4) .ck{transform:rotate(-1.5deg)}
+.hero .rule{height:2px;max-width:320px;margin:26px auto 22px;background:repeating-linear-gradient(90deg,#cdbfa6 0 7px,transparent 7px 12px)}
 .hero .btn{width:100%;max-width:320px;min-height:56px;font-size:17px;font-weight:700;background:#2e2a26;color:#fffbf2;border-color:#2e2a26;border-radius:999px}
 .hero .note{color:#9a8e7c;font-size:13px;margin:12px 0 0}
 </style>
 <div class="tbar hidden" id="tbar"><b>테스트 모드</b><button id="goSample">예시 결과 보기</button><button id="fillS">예시 답 채우기</button><button id="wipe">전체 초기화</button><span>이 화면은 #test 주소에서만 보여요</span></div>
 <header class="hero" id="hero">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pcv" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 1.5" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></svg>
   <div class="wrap"><div class="cov">
     <p class="kick">YEAR-END REVIEW · 2026</p>
     <h1>2026<br>연말회고록</h1>
     <p id="heroP">질문에 답하면 AI가 한 해를 읽고 정리해 줘요.</p>
-    <ul class="got"><li>올해의 영수증</li><li>분석 인사이트</li><li>2027 만다라트</li><li>나만의 스티커팩</li></ul>
-    <div class="tower" id="tower" aria-hidden="true"></div>
+    <ul class="got">
+      <li><svg class="ck" viewBox="0 0 26 26" aria-hidden="true"><path d="M3.5 4.2C9 3.6 16 3.4 22.3 3.9 22.6 10 22.4 16 22.1 22.2 16 22.6 9.5 22.4 3.8 22 3.4 16 3.3 10 3.5 4.2Z" fill="none" stroke="#5a5046" stroke-width="1.5" filter="url(#pcv)"/><path d="M6.5 13.2C8.5 15 10 17 11.2 19.4 13.6 13.5 17.4 8.3 23.6 3.2" fill="none" stroke="#2e2a26" stroke-width="2.3" stroke-linecap="round" filter="url(#pcv)"/></svg><span>올해의 영수증</span></li>
+      <li><svg class="ck" viewBox="0 0 26 26" aria-hidden="true"><path d="M3.5 4.2C9 3.6 16 3.4 22.3 3.9 22.6 10 22.4 16 22.1 22.2 16 22.6 9.5 22.4 3.8 22 3.4 16 3.3 10 3.5 4.2Z" fill="none" stroke="#5a5046" stroke-width="1.5" filter="url(#pcv)"/><path d="M6.5 13.2C8.5 15 10 17 11.2 19.4 13.6 13.5 17.4 8.3 23.6 3.2" fill="none" stroke="#2e2a26" stroke-width="2.3" stroke-linecap="round" filter="url(#pcv)"/></svg><span>분석 인사이트</span></li>
+      <li><svg class="ck" viewBox="0 0 26 26" aria-hidden="true"><path d="M3.5 4.2C9 3.6 16 3.4 22.3 3.9 22.6 10 22.4 16 22.1 22.2 16 22.6 9.5 22.4 3.8 22 3.4 16 3.3 10 3.5 4.2Z" fill="none" stroke="#5a5046" stroke-width="1.5" filter="url(#pcv)"/><path d="M6.5 13.2C8.5 15 10 17 11.2 19.4 13.6 13.5 17.4 8.3 23.6 3.2" fill="none" stroke="#2e2a26" stroke-width="2.3" stroke-linecap="round" filter="url(#pcv)"/></svg><span>2027 만다라트</span></li>
+      <li><svg class="ck" viewBox="0 0 26 26" aria-hidden="true"><path d="M3.5 4.2C9 3.6 16 3.4 22.3 3.9 22.6 10 22.4 16 22.1 22.2 16 22.6 9.5 22.4 3.8 22 3.4 16 3.3 10 3.5 4.2Z" fill="none" stroke="#5a5046" stroke-width="1.5" filter="url(#pcv)"/><path d="M6.5 13.2C8.5 15 10 17 11.2 19.4 13.6 13.5 17.4 8.3 23.6 3.2" fill="none" stroke="#2e2a26" stroke-width="2.3" stroke-linecap="round" filter="url(#pcv)"/></svg><span>나만의 스티커팩</span></li>
+    </ul>
+    <div class="rule" aria-hidden="true"></div>
     <button class="btn" id="goStart">회고 시작하기</button>
     <p class="note">10분 정도 걸려요 · 결과는 눌러서 고칠 수 있어요</p>
   </div></div>
@@ -119,16 +124,22 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .rtop div{display:flex;gap:8px;flex-wrap:wrap}
 .rsec{margin:56px 0 0}
 .rsec>h2{font-size:clamp(28px,5vw,38px);margin-bottom:6px}
+.sech{margin:0 0 22px}
+.sno{font:12.5px/1 "NeoDunggeunmo",monospace;letter-spacing:.14em;color:var(--mute);margin:0 0 10px}
+.sech h2{font-size:clamp(30px,8vw,40px);line-height:1.2;margin:0}
+.shl{padding:0 8px 2px;margin-left:-8px;background-repeat:no-repeat;background-size:100% 62%;background-position:0 92%;color:#2e2a26;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sech .lead{color:var(--mute);margin:12px 0 0;font-size:15px}
+.sdl{margin-top:14px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px dashed var(--ink);background:transparent;color:var(--ink);font:700 14px/1 "A2Z",sans-serif}
 .rsec>p.lead{color:var(--mute);margin:0 0 20px}
 [contenteditable]{border-radius:4px;transition:background .15s}
 [contenteditable]:hover{background:color-mix(in srgb,var(--pink) 12%,transparent)}
-.type{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--band);color:#fff;border-radius:26px;padding:26px}
-.type svg{width:clamp(110px,22vw,170px)}
-.type .k{opacity:.85}
-.type h2{font-size:clamp(32px,6vw,50px);margin:6px 0}
-.type .s{font-family:"Dancing Peoples Web",Jua;font-size:20px;color:var(--yel)}
-.type p{margin:10px 0 0;max-width:34em}
-@media(max-width:560px){.type{grid-template-columns:1fr;text-align:center}.type svg{margin:0 auto}}
+.type{position:relative;isolation:isolate;text-align:center;color:#2e2a26;padding:34px 30px 42px;max-width:520px;margin:0 auto}
+.type>.tb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.type>svg:not(.tb){width:clamp(120px,36vw,160px);display:block;margin:0 auto}
+.type .k{font:13px/1 "NeoDunggeunmo",monospace;letter-spacing:.12em;color:#6d6257;margin-top:6px}
+.type h2{font-size:clamp(30px,8.5vw,44px);line-height:1.15;margin:10px 0 8px}
+.type .s{display:inline-block;font:700 16px/1.4 "A2Z",sans-serif;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.62)}
+.type p{margin:14px auto 0;max-width:25em;font-size:15.5px;line-height:1.75;color:#3d3833}
 </style>
   <section class="wrap hidden" id="res"></section>
 </main>
@@ -485,7 +496,7 @@ const LS={get(k){try{return JSON.parse(localStorage.getItem('yr26:'+k))}catch(e)
 const save=()=>{LS.set('a',A);LS.set('r',R);LS.set('step',step);LS.set('src',src)};
 const $=id=>document.getElementById(id);
 
-$('tower').innerHTML=[[0],[1,2],[3,4],[5,6,7]].map(r=>'<div>'+r.map(i=>chr(TOP[i])).join('')+'</div>').join('');
+
 
 /* form */
 function field(q){
@@ -767,18 +778,21 @@ function pack(){
  <div class="warn"><b>⚠ 주의사항</b><ul><li>힘든 날 꺼내 보면 효과가 더 좋습니다.</li><li>다 붙여도 줄어들지 않습니다.</li><li>남과 비교하지 마십시오. 세상에 하나뿐인 팩입니다.</li></ul></div>
  <div class="mfoot">${bars}<span>MADE IN 2026 · KEEP FOREVER</span></div></div>`;
  const sheet=`<div class="pkg pk2 ${open?'':'sealed'}" id="cap-pkg">${head}<div class="sheet2">${GRID}<div class="ovs">${ovs}</div></div>${open?'':`<div class="seal"><button class="btn pink" id="openPack">개봉하기</button></div>`}</div>`;
- return sheet+(open?`<div class="sh2 gdh"><p class="lead" style="margin:0">스티커 하나하나에 담긴 이야기예요.</p><button class="btn ghost dl" data-dl="gd">설명서 저장</button></div>${manual}
+ return sheet+(open?`<div class="sh2 gdh"><p class="lead" style="margin:0">스티커 하나하나에 담긴 이야기예요.</p><button class="sdl dl" data-dl="gd" style="margin:0">↓ 설명서 저장</button></div>${manual}
  <p class="ex">스티커 이름, 이야기, 붙이는 때는 눌러서 고칠 수 있어요.</p>
 `:'<p class="ex" style="text-align:center">캐릭터는 예시 디자인이에요.</p>');
 }
+const tblob=c=>{const o=tint(c,.62),l=tint(c,.82);return `<svg class="tb" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="tbf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="7" result="d"/><feGaussianBlur in="d" stdDeviation="0.5" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.5" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter></defs><ellipse cx="50" cy="51" rx="49" ry="48.5" fill="${l}" filter="url(#tbf)"/><ellipse cx="50.5" cy="49.5" rx="44" ry="45" fill="${o}" filter="url(#tbf)"/></svg>`};
+const shl=c=>`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.05 0.4' numOctaves='2' seed='2' result='w'/><feDisplacementMap in='SourceGraphic' in2='w' scale='6' result='d'/><feTurbulence type='fractalNoise' baseFrequency='1.1' seed='5' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.7 1.4' result='ga'/><feComposite in='d' in2='ga' operator='in'/></filter><path d='M4 14 C60 9 140 11 196 13 L195 34 C140 36 60 35 5 33Z' fill='${c}' filter='url(%23f)'/></svg>`).replace(/%2523/g,'%23').replace(/'/g,'%27')}')`;
+const sh=(n,en,t,lead,c,dl)=>`<div class="sech"><p class="sno">No.0${n} — ${en}</p><h2><span class="shl" style="background-image:${shl(c)}">${t}</span></h2><p class="lead">${lead}</p>${dl?`<button class="sdl dl" data-dl="${dl}">↓ 이미지로 저장</button>`:''}</div>`;
 function renderRes(){
  if(!R){go(3);return}
  const top=rank(R.topics)[0];
- $('res').innerHTML=`${TEST?`<p class="tnote">테스트 모드 · 결과 출처: ${esc(src)}</p>`:''}<div class="type">${chr(top)}<div><div class="k">올해의 나는</div><h2>${ed('type.mod')} ${ed('type.noun')}</h2><div class="s">${ed('type.sub')}</div><p>${ed('type.desc')}</p></div></div>
- <section class="rsec"><div class="sh2"><div><h2>올해의 영수증</h2><p class="lead">잘 산 것, 아쉬운 것, 시간과 관심을 쓴 곳, 버릴 습관, 다음에 채울 것까지.</p></div><button class="btn ghost dl" data-dl="rcp">이미지 저장</button></div><div class="capw" id="cap-rcp">${receipt()}</div></section>
- <section class="rsec"><h2>분석 인사이트</h2><p class="lead">답 사이의 연결을 찾아 정리했어요. 무엇을 발견했는지, 어디서 나왔는지, 내년엔 무엇을 해 볼지 순서로 읽으면 돼요.</p>${imap()}<div class="ins">${R.insights.map((x,i)=>`<article class="in"><div class="no">${String(i+1).padStart(2,'0')}</div><div><h3>${ed(`insights.${i}.title`)}</h3><p class="mn">${ed(`insights.${i}.meaning`)}</p><p class="ev"><b>근거</b>${ed(`insights.${i}.evidence`)}</p><p class="sg"><b>내년엔</b><span class="hl">${ed(`insights.${i}.suggest`)}</span></p></div></article>`).join('')}</div></section>
- <section class="rsec"><div class="sh2"><div><h2>2027 만다라트</h2><p class="lead">가운데 목표를 중심으로 세부 목표 8개, 실천 64칸.</p></div><button class="btn ghost dl" data-dl="man">이미지 저장</button></div>${mandala()}</section>
- <section class="rsec"><div class="sh2"><div><h2>나를 만든 키워드 스티커팩</h2><p class="lead">올해의 나를 만든 키워드들을 한 팩에 담았어요.</p></div><button class="btn ghost dl" data-dl="pkg">이미지 저장</button></div>${pack()}</section>
+ $('res').innerHTML=`${TEST?`<p class="tnote">테스트 모드 · 결과 출처: ${esc(src)}</p>`:''}<div class="type">${tblob(COL[top]||'#ff7a59')}${chr(top)}<div class="k">올해의 나는</div><h2>${ed('type.mod')} ${ed('type.noun')}</h2><div class="s">${ed('type.sub')}</div><p>${ed('type.desc')}</p></div>
+ <section class="rsec">${sh(1,'RECEIPT','올해의 영수증','잘 산 것과 아쉬운 것, 버릴 습관까지 한 장에.','#f9c9c0','rcp')}<div class="capw" id="cap-rcp">${receipt()}</div></section>
+ <section class="rsec">${sh(2,'INSIGHT','분석 인사이트','답 사이의 연결에서 찾은 올해의 나.','#d9cff7')}${imap()}<div class="ins">${R.insights.map((x,i)=>`<article class="in"><div class="no">${String(i+1).padStart(2,'0')}</div><div><h3>${ed(`insights.${i}.title`)}</h3><p class="mn">${ed(`insights.${i}.meaning`)}</p><p class="ev"><b>근거</b>${ed(`insights.${i}.evidence`)}</p><p class="sg"><b>내년엔</b><span class="hl">${ed(`insights.${i}.suggest`)}</span></p></div></article>`).join('')}</div></section>
+ <section class="rsec">${sh(3,'MANDALA','2027 만다라트','가운데 목표 하나, 세부 목표 8개, 실천 64칸.','#c4ead8','man')}${mandala()}</section>
+ <section class="rsec">${sh(4,'STICKER PACK','나만의 스티커팩','올해의 나를 만든 키워드를 한 팩에.','#fbe3a6','pkg')}${pack()}</section>
  <section class="rsec again"><h2>수고했어요</h2><p class="lead">결과는 이 브라우저에 저장돼 있어서, 다시 들어와도 볼 수 있어요.</p>${again?`<p>지금 결과가 모두 지워지고 처음부터 시작해요. 괜찮아요?</p><div class="nav" style="justify-content:center"><button class="btn ghost" id="againNo">취소</button><button class="btn pink" id="againYes">처음부터 다시 하기</button></div>`:`<button class="btn" id="again">테스트 다시 하기</button>`}</section>`;
  requestAnimationFrame(()=>{const sc=document.querySelector('#res .scroll');if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2});
 }
@@ -811,7 +825,7 @@ function preview(url){const d=document.createElement('div');d.id='pv';d.classNam
 
 /* 그림 파일 확인: images 폴더에 있는 파일만 그림으로 바꿔 그려요 */
 {const ps=[];Object.values(AID).forEach(a=>{ps.push(IP.body(a),IP.hand(a));Object.keys(FACE).forEach(f=>ps.push(IP.face(a,f)))});Object.keys(PR).forEach(p=>ps.push(IP.prop(p),IP.propbg(p)));Object.keys(BG).forEach(b=>ps.push(IP.bg(b)));
- let tm=0;const redraw=()=>{clearTimeout(tm);tm=setTimeout(()=>{$('tower').innerHTML=[[0],[1,2],[3,4],[5,6,7]].map(r=>'<div>'+r.map(i=>chr(TOP[i])).join('')+'</div>').join('');if(step===4&&R)renderRes()},250)};
+ let tm=0;const redraw=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(step===4&&R)renderRes()},250)};
  ps.forEach(p=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);DATA[p]=c.toDataURL('image/png')}catch(e){}HAS.add(p);redraw()};im.src=p})}
 /* restore */
 if(EXT)$('heroP').textContent='질문에 답하고 만들어진 프롬프트를 쓰는 AI에 넣으면, 한 해를 정리한 결과가 나와요.';
