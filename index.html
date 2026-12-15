@@ -167,12 +167,18 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .ir .b b{display:block;height:100%;border-radius:7px}
 .ir .b em{position:absolute;right:6px;top:-2px;font-style:normal;font-size:12px}
 .ih{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:13px;color:var(--mute)}
-.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
-.in{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg)}
-.in h3{font-size:21px;margin-bottom:10px}
-.in p{margin:6px 0;font-size:15px;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:6px}
-.in p>b{font-size:13px;color:var(--mute);padding-top:2px}
-.in p.sg{background:color-mix(in srgb,var(--yel) 30%,transparent);border-radius:10px;padding:8px 10px}
+.ins{max-width:700px;margin:22px auto 0;counter-reset:ins}
+.in{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:0 12px;padding:22px 0;border-top:1.5px dashed var(--line)}
+.in:first-child{border-top:0;padding-top:6px}
+.in .no{font:700 15px/1 "NeoDunggeunmo",monospace;color:var(--pink);padding-top:5px}
+.in h3{font:700 19px/1.45 "A2Z","Gowun Dodum",sans-serif;margin:0 0 8px}
+.in .mn{font-size:16px;line-height:1.8;margin:0 0 12px}
+.in .ev{font-size:14px;line-height:1.7;color:var(--mute);margin:0 0 12px;padding-left:12px;border-left:3px solid var(--line)}
+.in .ev b,.in .sg b{font-size:12px;font-weight:700;margin-right:6px;letter-spacing:.02em}
+.in .sg{font-size:15.5px;line-height:1.75;margin:0}
+.in .sg b{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:1px 9px;margin-right:8px;vertical-align:1px}
+.in .sg .hl{background:linear-gradient(transparent 58%,rgba(255,210,63,.42) 58%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(max-width:520px){.in{grid-template-columns:minmax(0,1fr)}.in .no{padding:0 0 6px}}
 </style>
 
 <style>
@@ -768,7 +774,7 @@ function renderRes(){
  const top=rank(R.topics)[0];
  $('res').innerHTML=`${TEST?`<p class="tnote">테스트 모드 · 결과 출처: ${esc(src)}</p>`:''}<div class="type">${chr(top)}<div><div class="k">올해의 나는</div><h2>${ed('type.mod')} ${ed('type.noun')}</h2><div class="s">${ed('type.sub')}</div><p>${ed('type.desc')}</p></div></div>
  <section class="rsec"><div class="sh2"><div><h2>올해의 영수증</h2><p class="lead">잘 산 것, 아쉬운 것, 시간과 관심을 쓴 곳, 버릴 습관, 다음에 채울 것까지.</p></div><button class="btn ghost dl" data-dl="rcp">이미지 저장</button></div><div class="capw" id="cap-rcp">${receipt()}</div></section>
- <section class="rsec"><h2>분석 인사이트</h2><p class="lead">답 사이의 연결을 찾아서 근거, 해석, 내년 제안으로 정리했어요.</p>${imap()}<div class="ins">${R.insights.map((x,i)=>`<div class="in"><h3>${ed(`insights.${i}.title`)}</h3><p><b>근거</b>${ed(`insights.${i}.evidence`)}</p><p><b>해석</b>${ed(`insights.${i}.meaning`)}</p><p class="sg"><b>제안</b>${ed(`insights.${i}.suggest`)}</p></div>`).join('')}</div></section>
+ <section class="rsec"><h2>분석 인사이트</h2><p class="lead">답 사이의 연결을 찾아 정리했어요. 무엇을 발견했는지, 어디서 나왔는지, 내년엔 무엇을 해 볼지 순서로 읽으면 돼요.</p>${imap()}<div class="ins">${R.insights.map((x,i)=>`<article class="in"><div class="no">${String(i+1).padStart(2,'0')}</div><div><h3>${ed(`insights.${i}.title`)}</h3><p class="mn">${ed(`insights.${i}.meaning`)}</p><p class="ev"><b>근거</b>${ed(`insights.${i}.evidence`)}</p><p class="sg"><b>내년엔</b><span class="hl">${ed(`insights.${i}.suggest`)}</span></p></div></article>`).join('')}</div></section>
  <section class="rsec"><div class="sh2"><div><h2>2027 만다라트</h2><p class="lead">가운데 목표를 중심으로 세부 목표 8개, 실천 64칸.</p></div><button class="btn ghost dl" data-dl="man">이미지 저장</button></div>${mandala()}</section>
  <section class="rsec"><div class="sh2"><div><h2>나를 만든 키워드 스티커팩</h2><p class="lead">올해의 나를 만든 키워드들을 한 팩에 담았어요.</p></div><button class="btn ghost dl" data-dl="pkg">이미지 저장</button></div>${pack()}</section>
  <section class="rsec again"><h2>수고했어요</h2><p class="lead">결과는 이 브라우저에 저장돼 있어서, 다시 들어와도 볼 수 있어요.</p>${again?`<p>지금 결과가 모두 지워지고 처음부터 시작해요. 괜찮아요?</p><div class="nav" style="justify-content:center"><button class="btn ghost" id="againNo">취소</button><button class="btn pink" id="againYes">처음부터 다시 하기</button></div>`:`<button class="btn" id="again">테스트 다시 하기</button>`}</section>`;
