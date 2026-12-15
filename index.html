@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"GyeonggiTitle";src:url(fonts/GyeonggiTitle-Bold.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Dancing Peoples Web";src:url(fonts/DancingPeoples-web.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"A2Z";src:url(fonts/A2Z-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"A2Z";src:url(fonts/A2Z-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -16,7 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{word-break:keep-all;overflow-wrap:anywhere;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "A2Z","Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Dancing Peoples Web",Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1,h2,h3{font-family:"GyeonggiTitle","A2Z","Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
@@ -34,7 +35,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable
 .hero .wrap{width:100%}
 .cov{max-width:400px;margin:0 auto;text-align:center}
 .kick{font:13px/1 "NeoDunggeunmo",monospace;letter-spacing:.16em;color:#9a8e7c;margin:0 0 14px}
-.hero h1{font-family:"Dancing Peoples Web",Jua,sans-serif;font-size:clamp(48px,14vw,66px);line-height:1.02;color:#2e2a26;margin:0}
+.hero h1{font-family:"GyeonggiTitle",sans-serif;letter-spacing:-.01em;font-size:clamp(48px,14vw,66px);line-height:1.02;color:#2e2a26;margin:0}
 .hero #heroP{color:#5d564d;font-size:15.5px;line-height:1.65;margin:14px auto 0;max-width:21em}
 .got{list-style:none;padding:0;margin:26px auto 0;width:max-content;max-width:100%;text-align:left}
 .got li{display:flex;align-items:center;gap:12px;font:700 17px/1.3 "A2Z",sans-serif;color:#3d3833;padding:7px 0}
@@ -123,6 +124,13 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .rtop p{margin:0;color:var(--mute);font-size:15px}
 .rtop div{display:flex;gap:8px;flex-wrap:wrap}
 .rsec{margin:56px 0 0}
+.ctab{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:30px -18px 0;padding:8px 14px;background:var(--bg);border-bottom:1.5px dashed var(--line)}
+.ctab button{min-height:48px;border:0;border-radius:14px;background:transparent;color:var(--mute);font:700 14px/1.2 "A2Z",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ctab button small{font:10.5px/1 "NeoDunggeunmo",monospace;letter-spacing:.08em;opacity:.8}
+.ctab button.on{background:var(--ink);color:var(--bg)}
+section.ch{margin-top:28px}
+.chnext{margin-top:36px;display:flex;justify-content:center}
+.chnext button{min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 16px/1 "A2Z",sans-serif}
 .rsec>h2{font-size:clamp(28px,5vw,38px);margin-bottom:6px}
 .sech{margin:0 0 22px}
 .sno{font:12.5px/1 "NeoDunggeunmo",monospace;letter-spacing:.14em;color:var(--mute);margin:0 0 10px}
@@ -196,7 +204,7 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 
 <style>
 .mhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
-.mhead .w{font-family:"Dancing Peoples Web",Jua;font-size:28px;background:var(--pink);color:#fff;padding:2px 16px;border-radius:999px}
+.mhead .w{font-family:"GyeonggiTitle",sans-serif;font-size:28px;background:var(--pink);color:#fff;padding:2px 16px;border-radius:999px}
 .mhead .f{background:var(--card);border-radius:12px;padding:8px 12px}
 .mgrid{display:grid;grid-template-columns:repeat(3,max-content);gap:16px;width:max-content;margin:0 auto;padding:20px;border-radius:6px;background:#fffbf2;background-image:radial-gradient(rgba(120,90,40,.06) 1px,transparent 1.2px);background-size:7px 7px;font-family:"A2Z","Gowun Dodum",sans-serif}
 .mb{position:relative;display:grid;grid-template-columns:repeat(3,86px);grid-template-rows:repeat(3,86px)}
@@ -556,8 +564,9 @@ document.addEventListener('click',e=>{
  if(b.id==='openPack'){open=true;save();renderRes();return}
  if(b.id==='again'){again=true;renderRes();$('againYes').scrollIntoView({block:'center'});return}
  if(b.id==='againNo'){again=false;renderRes();return}
- if(b.id==='againYes'||b.id==='wipe'){again=false;A={};R=null;src='';open=false;peek=false;['a','r','src'].forEach(k=>{try{localStorage.removeItem('yr26:'+k)}catch(e){}});step=0;$('hero').classList.remove('hidden');$('steps').classList.add('hidden');$('form').classList.add('hidden');$('res').classList.add('hidden');save();window.scrollTo({top:0});return}
+ if(b.id==='againYes'||b.id==='wipe'){again=false;A={};R=null;src='';open=false;peek=false;tab=0;['a','r','src'].forEach(k=>{try{localStorage.removeItem('yr26:'+k)}catch(e){}});step=0;$('hero').classList.remove('hidden');$('steps').classList.add('hidden');$('form').classList.add('hidden');$('res').classList.add('hidden');save();window.scrollTo({top:0});return}
  if(d.dl){snap(d.dl,b);return}
+ if(d.tab!==undefined){showTab(+d.tab,true);return}
  if(b.id==='pvClose'){$('pv').remove();return}
 });
 
@@ -785,6 +794,8 @@ function pack(){
 const tblob=c=>{const o=tint(c,.62),l=tint(c,.82);return `<svg class="tb" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="tbf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="7" result="d"/><feGaussianBlur in="d" stdDeviation="0.5" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.5" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter></defs><ellipse cx="50" cy="51" rx="49" ry="48.5" fill="${l}" filter="url(#tbf)"/><ellipse cx="50.5" cy="49.5" rx="44" ry="45" fill="${o}" filter="url(#tbf)"/></svg>`};
 const shl=c=>`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.05 0.4' numOctaves='2' seed='2' result='w'/><feDisplacementMap in='SourceGraphic' in2='w' scale='6' result='d'/><feTurbulence type='fractalNoise' baseFrequency='1.1' seed='5' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.7 1.4' result='ga'/><feComposite in='d' in2='ga' operator='in'/></filter><path d='M4 14 C60 9 140 11 196 13 L195 34 C140 36 60 35 5 33Z' fill='${c}' filter='url(%23f)'/></svg>`).replace(/%2523/g,'%23').replace(/'/g,'%27')}')`;
 const sh=(n,en,t,lead,c,dl)=>`<div class="sech"><p class="sno">No.0${n} — ${en}</p><h2><span class="shl" style="background-image:${shl(c)}">${t}</span></h2><p class="lead">${lead}</p>${dl?`<button class="sdl dl" data-dl="${dl}">↓ 이미지로 저장</button>`:''}</div>`;
+let tab=0;const CH=['영수증','인사이트','만다라트','스티커팩'];
+function showTab(n,scroll){tab=n;const secs=[...document.querySelectorAll('#res section.ch')];secs.forEach((x,i)=>x.classList.toggle('hidden',i!==n));document.querySelectorAll('#ctab button').forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-selected',i===n)});const ag=document.querySelector('#res section.again');if(ag)ag.classList.toggle('hidden',n!==3);if(n===2)requestAnimationFrame(()=>{const sc=document.querySelector('#res .scroll');if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2});if(scroll){const t=$('ctab'),sec=secs[n];window.scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+window.scrollY-t.offsetHeight-14)})}}
 function renderRes(){
  if(!R){go(3);return}
  const top=rank(R.topics)[0];
@@ -794,7 +805,10 @@ function renderRes(){
  <section class="rsec">${sh(3,'MANDALA','2027 만다라트','가운데 목표 하나, 세부 목표 8개, 실천 64칸.','#c4ead8','man')}${mandala()}</section>
  <section class="rsec">${sh(4,'STICKER PACK','나만의 스티커팩','올해의 나를 만든 키워드를 한 팩에.','#fbe3a6','pkg')}${pack()}</section>
  <section class="rsec again"><h2>수고했어요</h2><p class="lead">결과는 이 브라우저에 저장돼 있어서, 다시 들어와도 볼 수 있어요.</p>${again?`<p>지금 결과가 모두 지워지고 처음부터 시작해요. 괜찮아요?</p><div class="nav" style="justify-content:center"><button class="btn ghost" id="againNo">취소</button><button class="btn pink" id="againYes">처음부터 다시 하기</button></div>`:`<button class="btn" id="again">테스트 다시 하기</button>`}</section>`;
- requestAnimationFrame(()=>{const sc=document.querySelector('#res .scroll');if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2});
+ const secs=[...$('res').querySelectorAll('section.rsec:not(.again)')];
+ if(secs.length){const nav=document.createElement('nav');nav.className='ctab';nav.id='ctab';nav.setAttribute('role','tablist');nav.innerHTML=CH.map((c,i)=>`<button type="button" role="tab" data-tab="${i}"><small>0${i+1}</small>${c}</button>`).join('');secs[0].before(nav);
+  secs.forEach((x,i)=>{x.classList.add('ch');const nx=document.createElement('div');nx.className='chnext';nx.innerHTML=i<3?`<button type="button" data-tab="${i+1}">다음 장 · ${CH[i+1]} →</button>`:`<button type="button" data-tab="0">← 처음 장으로</button>`;x.append(nx)});
+  showTab(Math.min(tab,secs.length-1),false)}
 }
 
 /* 이미지 저장 */
