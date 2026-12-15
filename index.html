@@ -177,12 +177,13 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .mhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
 .mhead .w{font-family:"Dancing Peoples Web",Jua;font-size:28px;background:var(--pink);color:#fff;padding:2px 16px;border-radius:999px}
 .mhead .f{background:var(--card);border-radius:12px;padding:8px 12px}
-.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:660px;background:#fff;padding:10px;border-radius:14px}
-.mb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#e2e0ea;padding:3px;border-radius:12px}
-.mc{font-family:"Dancing Peoples Web",Jua,sans-serif;font-size:12.5px;background:#fff;color:#1d1b26;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;padding:4px;border-radius:7px;overflow-wrap:anywhere;overflow:hidden}
-.mc.goal{font-family:"Dancing Peoples Web",Jua;font-size:14px;color:#1d1b26}
-.mc.core{font-family:"Dancing Peoples Web",Jua;font-size:14px;background:#1d1b26;color:#fff}
-.mc.rec{outline:2px dashed #1d1b26;outline-offset:-5px}
+.mgrid{display:grid;grid-template-columns:repeat(3,max-content);gap:14px;width:max-content;margin:0 auto;padding:18px;border-radius:28px;background:#fffaf0;background-image:radial-gradient(rgba(120,90,40,.09) 1.2px,transparent 1.3px);background-size:9px 9px;font-family:"A2Z","Gowun Dodum",sans-serif}
+.mb{display:grid;grid-template-columns:repeat(3,84px);grid-template-rows:repeat(3,84px);gap:6px;padding:7px;border-radius:26px;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(60,40,20,.07),0 5px 0 rgba(60,40,20,.07)}
+.mb.mid{background:#fff3c4}
+.mc{width:84px;height:84px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;border-radius:17px;background:#fff;color:#3b3340;font:400 11.5px/1.28 "A2Z","Gowun Dodum",sans-serif;overflow:hidden;overflow-wrap:anywhere;border:1.5px solid rgba(60,40,20,.06)}
+.mc.goal{font-weight:700;font-size:12.5px;color:#2e2733;border-radius:22px;border:2.5px solid #fff}
+.mc.core{font-weight:700;font-size:13px;line-height:1.25;color:#fff;background:#ff8fab;border-radius:50% 46% 52% 44%/48% 54% 46% 52%;border:3px solid #fff;box-shadow:0 0 0 2.5px #ffc2d1}
+.mc.rec{border:2.5px dashed rgba(46,39,51,.45)}
 .mnote{color:var(--mute);font-size:14px;margin-top:10px}
 .swipe{display:none;color:var(--ink);font-weight:700}@media(max-width:700px){.swipe{display:inline}}
 </style>
@@ -688,10 +689,10 @@ function imap(){
 function mandala(){
  const pos=[0,1,2,3,5,6,7,8],m=R.mandala;let h='';
  for(let b=0;b<9;b++){let c='';for(let i=0;i<9;i++){let k,cl='mc',sty='';
-  if(b===4){if(i===4){k='mandala.center';cl+=' core'}else{const g=pos.indexOf(i),G=m.goals[g];k=`mandala.goals.${g}.title`;cl+=' goal'+(G.rec?' rec':'');sty=`background:${COL[G.topic]||'#e8e6f0'}`}}
-  else{const g=pos.indexOf(b),G=m.goals[g];if(i===4){k=`mandala.goals.${g}.title`;cl+=' goal'+(G.rec?' rec':'');sty=`background:${COL[G.topic]||'#e8e6f0'}`}else{k=`mandala.goals.${g}.actions.${pos.indexOf(i)}`;sty=`background:${tint(COL[G.topic]||'#999999',.14)}`}}
+  if(b===4){if(i===4){k='mandala.center';cl+=' core'}else{const g=pos.indexOf(i),G=m.goals[g];k=`mandala.goals.${g}.title`;cl+=' goal'+(G.rec?' rec':'');sty=`background:${tint(COL[G.topic]||'#b8b5c6',.45)}`}}
+  else{const g=pos.indexOf(b),G=m.goals[g];if(i===4){k=`mandala.goals.${g}.title`;cl+=' goal'+(G.rec?' rec':'');sty=`background:${tint(COL[G.topic]||'#b8b5c6',.45)}`}else{k=`mandala.goals.${g}.actions.${pos.indexOf(i)}`}}
   c+=`<div class="${cl}" style="${sty}" contenteditable="true" spellcheck="false" data-k="${k}">${esc(getP(R,k))}</div>`}
-  h+=`<div class="mb">${c}</div>`}
+  h+=b===4?`<div class="mb mid">${c}</div>`:`<div class="mb" style="background:${tint(COL[m.goals[pos.indexOf(b)].topic]||'#b8b5c6',.2)}">${c}</div>`}
  return `<div class="mhead"><span class="w" contenteditable="true" data-k="mandala.word">${esc(m.word)}</span><span class="f">☑ 1월의 첫 걸음: ${ed('mandala.first')}</span></div><div class="scroll"><div class="mgrid" id="cap-man">${h}</div></div><p class="mnote"><span class="swipe">옆으로 밀어서 전체를 볼 수 있어요. </span>모든 칸을 눌러서 고칠 수 있어요. 가운데 세부 목표를 고치면 바깥 칸에도 같이 바뀌어요. 점선 칸은 답에 없던 추천 목표예요.</p>`;
 }
 const BUB={round:'<rect x="4" y="4" width="112" height="58" rx="29"/><path d="M28 58l-10 18 22-14z"/>',cloud:'<path d="M24 72a18 18 0 0 1-6-35 22 22 0 0 1 38-19 22 22 0 0 1 42 5 18 18 0 0 1 4 49z"/>',heart:'<path d="M60 78S4 52 6 26A24 24 0 0 1 60 18a24 24 0 0 1 54 8c2 26-54 52-54 52z"/>',burst:`<polygon points="${(()=>{let p=[];for(let i=0;i<24;i++){const r=i%2?32:42,a=Math.PI/12*i;p.push((60+r*1.35*Math.cos(a)).toFixed(1)+','+(40+r*Math.sin(a)).toFixed(1))}return p.join(' ')})()}"/>`};
