@@ -144,6 +144,7 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .ln{display:flex;gap:6px;align-items:baseline}
 .ln .d{flex:1;border-bottom:2px dotted #c5c5c5;min-width:14px;transform:translateY(-4px)}
 .ln .r{text-align:end;color:#444}
+.ln.st{display:block;margin:2px 0 8px}.ln.st .d{display:none}.ln.st>span:first-child{display:block;font-weight:700}.ln.st .r{display:block;text-align:left;padding-left:1.2em;color:#555;font-size:13px;line-height:1.45}
 .bar{display:grid;grid-template-columns:4.6em minmax(0,1fr) 2.8em;gap:6px;align-items:center;font-size:13px}
 .bar span:nth-child(2){height:10px;background:#eee;border-radius:3px;overflow:hidden}
 .bar span:nth-child(2) b{display:block;height:100%}
@@ -662,8 +663,8 @@ const ed=(k,cls='')=>`<span contenteditable="true" spellcheck="false" class="${c
 function barcode(s){let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))>>>0;let h='',p=0;for(let i=0;i<46;i++){x=(x*1103515245+12345)>>>0;const w=1+(x>>>16)%3;if(i%2===0)h+=`<rect x="${p}" width="${w}" height="42" fill="#1d1b26"/>`;p+=w+1}return `<svg class="bc" viewBox="0 0 ${p} 42" preserveAspectRatio="none" aria-hidden="true">${h}</svg>`}
 function receipt(){
  const c=R.receipt,t=R.topics,it=rank(t).filter(k=>t[k]>0);
- const ln=(base,arr,f1,f2)=>arr.map((_,i)=>`<div class="ln">${ed(`${base}.${i}.${f1}`)}<span class="d"></span>${ed(`${base}.${i}.${f2}`,'r')}</div>`).join('');
- const list=(base,arr,tail)=>arr.map((_,i)=>`<div class="ln">${ed(`${base}.${i}`)}<span class="d"></span><span class="r">${tail}</span></div>`).join('');
+ const ln=(base,arr,f1,f2)=>arr.map((x,i)=>`<div class="ln${(String(x&&x[f2]||'').length>14||String(x&&x[f1]||'').length>10)?' st':''}">${ed(`${base}.${i}.${f1}`)}<span class="d"></span>${ed(`${base}.${i}.${f2}`,'r')}</div>`).join('');
+ const list=(base,arr,tail)=>arr.map((_,i)=>`<div class="ln">${ed(`${base}.${i}`)}<span class="d"></span><span class="r" style="white-space:nowrap;flex:none">${tail}</span></div>`).join('');
  const sec=(lab,title,body)=>body?`<hr><div class="tt"><i>${lab}</i>${title}</div>${body}`:'';
  const st=c.stars?'★'.repeat(c.stars)+'☆'.repeat(5-c.stars):'-';
  const zp='M0 12'+Array.from({length:52},(_,i)=>` L${i*9+4.5} 0 L${i*9+9} 12`).join('')+' Z';const zz=c=>`<svg class="zz ${c}" viewBox="0 0 468 12" preserveAspectRatio="none" aria-hidden="true"><path d="${zp}" fill="#fff"/></svg>`;
@@ -730,6 +731,7 @@ const GRID=(()=>{let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return sd/214748
  return `<svg class="gridbg" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="pcl" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.55" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs><g filter="url(#pcl)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${A}" stroke="#3b3b3b" stroke-width="1.7" opacity=".8"/><path d="${B}" stroke="#6a6a6a" stroke-width=".9" opacity=".35"/></g></svg>`})();
 const blob=(i,c)=>`<svg class="blob" viewBox="0 0 100 104" aria-hidden="true"><defs><filter id="rf${i}" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${i+3}" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="${i+1}" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 1.35" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs><ellipse cx="50" cy="52" rx="46" ry="49" fill="${c}" filter="url(#rf${i})"/></svg>`;
 function pack(){
+ open=true;
  const top=rank(R.topics)[0],name=R.receipt.name;
  const st=R.stickers.slice(0,10);
  const head=`<div class="ph2"><b>MYLIFE STICKERPACK!</b><small>${esc(name)} · 2026</small></div>`;
@@ -758,11 +760,7 @@ function pack(){
  const sheet=`<div class="pkg pk2 ${open?'':'sealed'}" id="cap-pkg">${head}<div class="sheet2">${GRID}<div class="ovs">${ovs}</div></div>${open?'':`<div class="seal"><button class="btn pink" id="openPack">개봉하기</button></div>`}</div>`;
  return sheet+(open?`<div class="sh2 gdh"><p class="lead" style="margin:0">스티커 하나하나에 담긴 이야기예요.</p><button class="btn ghost dl" data-dl="gd">설명서 저장</button></div>${manual}
  <p class="ex">스티커 이름, 이야기, 붙이는 때는 눌러서 고칠 수 있어요.</p>
- <details class="parts"><summary>스티커 부품 전체 보기 (동물 8 · 표정 8×${Object.keys(FACE).length} · 소품 ${Object.keys(PR).length} · 배경 ${Object.keys(BG).length})</summary>
- <h4>동물 (주제별)</h4><div class="pg">${TOP.map(k=>`<figure>${chr(k,'smile','none')}<figcaption>${ANI[k].n} · ${k}</figcaption></figure>`).join('')}</div>
- <h4>동물별 표정</h4>${TOP.map(t=>`<div class="pr"><span>${ANI[t].n}</span><div class="pg">${Object.entries(FACE).map(([k,v])=>`<figure>${chr(t,k,'none')}<figcaption>${v[0]}</figcaption></figure>`).join('')}</div></div>`).join('')}
- <h4>소품</h4><div class="pg">${Object.entries(PR).map(([k,v])=>`<figure>${HAS.has(IP.prop(k))?`<img src="${DATA[IP.prop(k)]||IP.prop(k)}" alt="" style="width:100%;display:block">`:`<svg viewBox="-4 -4 36 36" aria-hidden="true">${v[1]}</svg>`}<figcaption>${v[0]}</figcaption></figure>`).join('')}</div>
- <h4>배경</h4><div class="pg">${Object.entries(BG).map(([k,v])=>`<figure>${chr('취미','smile','none',k)}<figcaption>${v[0]}</figcaption></figure>`).join('')}</div></details>`:'<p class="ex" style="text-align:center">캐릭터는 예시 디자인이에요.</p>');
+`:'<p class="ex" style="text-align:center">캐릭터는 예시 디자인이에요.</p>');
 }
 function renderRes(){
  if(!R){go(3);return}
