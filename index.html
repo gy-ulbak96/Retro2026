@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12131c);--ink:light-dark(#1d1b26,#f1f1f6);--mute:light-dark(#6b6878,#a5a3b4);--line:light-dark(#e6e4ee,#2b2c3a);--card:light-dark(#f6f5fb,#1b1c28);--band:light-dark(#2b3fe0,#1d2aa8);--pink:#ff4f9a;--yel:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+body{word-break:keep-all;overflow-wrap:anywhere;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
@@ -180,6 +180,7 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .mc.core{font-family:Jua;font-size:14px;background:#1d1b26;color:#fff}
 .mc.rec{outline:2px dashed #1d1b26;outline-offset:-5px}
 .mnote{color:var(--mute);font-size:14px;margin-top:10px}
+.swipe{display:none;color:var(--ink);font-weight:700}@media(max-width:700px){.swipe{display:inline}}
 </style>
 
 <style>
@@ -244,11 +245,12 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .ov .oc svg{width:100%;height:100%;display:block}
 .pkg.sealed .sheet2{filter:blur(5px) saturate(.8);pointer-events:none}
 .tags{list-style:none;margin:16px auto 0;padding:0;max-width:600px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:6px 14px}
-.tags li{display:grid;grid-template-columns:1.6em auto minmax(0,1fr);align-items:baseline;gap:2px 6px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.tags li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.tags li>b{width:1.4em;flex:none}
 .tags li>b{font:16px Jua;color:#1e7a3c}
 .tags .tl{font:17px Jua}
-.tags em{font:12px Jua;font-style:normal;background:var(--yel);color:#1d1b26;border-radius:999px;padding:1px 7px;justify-self:start}
-.tags li>span{grid-column:2/-1;color:var(--mute);font-size:14px}
+.tags em{white-space:nowrap;font:12px Jua;font-style:normal;background:var(--yel);color:#1d1b26;border-radius:999px;padding:1px 7px;justify-self:start}
+.tags li>.ds{flex-basis:100%;padding-left:calc(1.4em + 8px);color:var(--mute);font-size:14px}
 .tags .hid button{min-height:32px;border-radius:999px;border:0;background:#1d1b26;color:#fff;padding:0 10px;font-size:12px;margin-left:6px}
 .parts{margin-top:18px;background:var(--card);border-radius:18px;padding:12px 16px}
 .parts summary{cursor:pointer;font-weight:700;min-height:32px}
@@ -455,7 +457,7 @@ function renderForm(){
 }
 function ppPanel(){return `<div class="pp" id="pp"><h3>AI로 결과 받기</h3><ol><li>아래 프롬프트를 복사해요. 지금까지 쓴 답이 들어 있어요.</li><li>Claude, ChatGPT, Gemini 등 쓰고 있는 AI 채팅에 붙여넣고 보내요.</li><li>돌아온 답을 통째로 복사해서 아래 칸에 붙여넣으면 결과가 나와요.</li></ol><textarea id="ppText" readonly aria-label="프롬프트">${esc(prompt())}</textarea><div class="sub"><button class="btn" id="ppCopy">프롬프트 복사</button><span id="ppMsg"></span></div><label class="ql" for="ppIn" style="margin-top:16px">AI 답변 붙여넣기</label><textarea id="ppIn" placeholder='{"topics": ... 로 시작하는 답을 그대로 붙여넣어요'></textarea><div class="sub"><button class="btn pink" id="ppGo">결과 보기</button><span id="ppErr" style="color:var(--pink)"></span></div></div>`}
 function renderSteps(){$('stepBtns').innerHTML=TAGS.map((t,i)=>i===4?'':`<button class="${i===step?'on':''}" data-go="${i}">${t[0]}</button>`).join('')}
-function go(n){step=n;$('hero').classList.toggle('hidden',n!==0||!!LS.get('started')&&false);$('steps').classList.toggle('hidden',n===4);$('form').classList.toggle('hidden',n===4);$('res').classList.toggle('hidden',n!==4);if(n<4)renderForm();else renderRes();renderSteps();save();window.scrollTo({top:n===0||n===4?0:$('steps').offsetTop,behavior:'smooth'})}
+function go(n){step=n;$('hero').classList.add('hidden');$('steps').classList.toggle('hidden',n===4);$('form').classList.toggle('hidden',n===4);$('res').classList.toggle('hidden',n!==4);if(n<4)renderForm();else renderRes();renderSteps();save();window.scrollTo({top:n===0||n===4?0:$('steps').offsetTop,behavior:'smooth'})}
 
 document.addEventListener('input',e=>{
  const t=e.target,d=t.dataset;
@@ -471,7 +473,7 @@ document.addEventListener('click',e=>{
  if(d.s){A[d.s]=+d.v;save();renderForm();return}
  if(d.gx){A.q21.splice(+d.gx,1);save();renderForm();return}
  if(b.id==='gAdd'){A.q21.push({t:'',p:0});save();renderForm();return}
- if(b.id==='goStart'){go(0);setTimeout(()=>$('name')&&$('name').focus(),300);return}
+ if(b.id==='goStart'){$('hero').classList.add('hidden');go(0);window.scrollTo({top:0});setTimeout(()=>$('name')&&$('name').focus(),300);return}
  if(b.id==='goSample'){A=JSON.parse(JSON.stringify(SA));R=fin(JSON.parse(JSON.stringify(SR)));src='sample';go(4);return}
  if(b.id==='fillS'){A=JSON.parse(JSON.stringify(SA));R=null;go(3);return}
  if(b.id==='make'||b.id==='redo'){make();return}
@@ -579,13 +581,12 @@ function prompt(){
 "receipt":{"store":"자주 간 장소를 짧게 + ' 점'","best":[{"item":"12자 이내 품목명","note":"짧은 메모"}] 3~5개 (잘한 선택, 잘 쓴 돈+금액, 달성률 70% 이상 목표, 버팀목에서),"misses":[{"item":"","note":""}] 2~4개 (달성률 50% 미만 목표+사유, 못한 것, 힘들었던 시기+힘듦 ●○ 5칸),"refunds":["버릴 습관 짧게"],"canceled":["괜찮았던 걱정 짧게 + ' 걱정'"],"bestTime":"가장 잘 쓴 시간 짧게","recommend":[{"name":"상품 이름처럼 (예: 출근 전 20분 정기권, 일본어 재도전 키트, 재정 점검 입문팩)","why":"한 줄 이유"}] 3~4개, 근거는 못한 이유와 그 해결책, 달성률이 가장 낮은 목표, 많이 쓴 시간과 잘 쓴 시간의 차이, 비중 0%이거나 가장 낮은 주제},
 "insights":[{"title":"핵심을 담은 제목","evidence":"답에서 찾은 구체적 근거 1~2문장 (숫자·표현 인용)","meaning":"해석 2문장, 이 사람에게 맞는 통찰","suggest":"내년에 해 볼 구체적인 제안 1문장"}] 5~7개. 관점: 관심 지도(올해 vs 내년 비중 변화), 시간의 진실(많이 쓴 시간 vs 잘 쓴 시간), 에너지원(행복·잘한 선택·버팀목의 공통점), 목표 패턴(달성률 높은/낮은 목표의 차이와 방식·이유), 도전 성향, 이어진 줄·끊긴 줄(올해 아쉬운 것이 내년 계획에 있는지), 빈칸(0% 주제). 근거가 약한 관점은 빼.
 "mandala":{"center":"내년 목표 한 문장을 18자 이내로","goals":[{"title":"10자 이내 세부목표","topic":"주제","rec":답에 없고 추천이면 true 아니면 false,"actions":["각 10자 이내 실천", 정확히 8개]}] 정확히 8개},
-"stickers":[{"label":"2~7자 키워드","desc":"14자 안팎 설명","topic":"주제","grade":"rep 또는 rare 또는 normal","face":"표정 id","prop":"소품 id","bg":"배경 id"}] 10~11개}
+"stickers":[{"label":"2~7자 키워드","desc":"14자 안팎 설명","topic":"주제","grade":"rep 또는 rare 또는 normal","face":"표정 id","prop":"소품 id"}] 정확히 10개}
 만다라트 세부목표 순서: 영역별 목표 → 이어갈 것 → 새 도전 → 올해 못한 것(재도전) → 잘 쓴 시간 늘리기 → 버릴 습관(덜 하기) → 부족한 주제(추천). 1월 첫 걸음은 관련 목표의 actions 첫 칸에, '그 이유를 내년엔 어떻게' 답은 재도전 목표의 actions 첫 칸에 넣어. 실천은 구체적이고 측정 가능하게.
-스티커: rep 1개(답 전체에서 가장 많이 나온 키워드를 '○○하는 나'처럼), rare 2개(가장 행복했던 순간, 교훈), 나머지 normal(처음 도전한 것 각각, 단골 장소, 잘한 선택, 버팀목, 잘 쓴 돈, 고마운 사람, 가장 많이 이룬 목표).
+스티커는 정확히 10개: rep 1개(답 전체에서 가장 많이 나온 키워드를 '○○하는 나'처럼), rare 2개(가장 행복했던 순간, 교훈), 나머지 normal 7개(처음 도전한 것 각각, 단골 장소, 잘한 선택, 버팀목, 잘 쓴 돈, 고마운 사람, 가장 많이 이룬 목표).
 스티커 캐릭터 부품은 키워드 내용과 감정에 가장 잘 어울리는 것을 아래 목록의 id로만 골라. 같은 소품이 겹치지 않게.
 표정 face: ${Object.entries(FACE).map(([k,v])=>k+'('+v[0]+')').join(', ')}
 소품 prop: ${Object.entries(PR).map(([k,v])=>k+'('+v[0]+')').join(', ')}
-배경 bg: ${Object.entries(BG).map(([k,v])=>k+'('+v[0]+')').join(', ')}
 답변 JSON:
 ${JSON.stringify(ans)}`;
 }
@@ -651,7 +652,7 @@ function mandala(){
   else{const g=pos.indexOf(b),G=m.goals[g];if(i===4){k=`mandala.goals.${g}.title`;cl+=' goal'+(G.rec?' rec':'');sty=`background:${COL[G.topic]||'#e8e6f0'}`}else{k=`mandala.goals.${g}.actions.${pos.indexOf(i)}`;sty=`background:${tint(COL[G.topic]||'#999999',.14)}`}}
   c+=`<div class="${cl}" style="${sty}" contenteditable="true" spellcheck="false" data-k="${k}">${esc(getP(R,k))}</div>`}
   h+=`<div class="mb">${c}</div>`}
- return `<div class="mhead"><span class="w" contenteditable="true" data-k="mandala.word">${esc(m.word)}</span><span class="f">☑ 1월의 첫 걸음: ${ed('mandala.first')}</span></div><div class="scroll"><div class="mgrid" id="cap-man">${h}</div></div><p class="mnote">모든 칸을 눌러서 고칠 수 있어요. 가운데 세부 목표를 고치면 바깥 칸에도 같이 바뀌어요. 점선 칸은 답에 없던 추천 목표예요.</p>`;
+ return `<div class="mhead"><span class="w" contenteditable="true" data-k="mandala.word">${esc(m.word)}</span><span class="f">☑ 1월의 첫 걸음: ${ed('mandala.first')}</span></div><div class="scroll"><div class="mgrid" id="cap-man">${h}</div></div><p class="mnote"><span class="swipe">옆으로 밀어서 전체를 볼 수 있어요. </span>모든 칸을 눌러서 고칠 수 있어요. 가운데 세부 목표를 고치면 바깥 칸에도 같이 바뀌어요. 점선 칸은 답에 없던 추천 목표예요.</p>`;
 }
 const BUB={round:'<rect x="4" y="4" width="112" height="58" rx="29"/><path d="M28 58l-10 18 22-14z"/>',cloud:'<path d="M24 72a18 18 0 0 1-6-35 22 22 0 0 1 38-19 22 22 0 0 1 42 5 18 18 0 0 1 4 49z"/>',heart:'<path d="M60 78S4 52 6 26A24 24 0 0 1 60 18a24 24 0 0 1 54 8c2 26-54 52-54 52z"/>',burst:`<polygon points="${(()=>{let p=[];for(let i=0;i<24;i++){const r=i%2?32:42,a=Math.PI/12*i;p.push((60+r*1.35*Math.cos(a)).toFixed(1)+','+(40+r*Math.sin(a)).toFixed(1))}return p.join(' ')})()}"/>`};
 const BK=Object.keys(BUB);
@@ -675,7 +676,7 @@ function pack(){
  const st=R.stickers.slice(0,10);
  const head=`<div class="ph2"><b>MYLIFE STICKERPACK!</b><small>${esc(name)} · 2026</small></div>`;
  const ovs=st.map((x,i)=>`<div class="ov" style="--r:${[-3,2,-2,3,-1,2,-3,1,2,-2][i%10]}deg">${blob(i,OPAL[i%10])}<div class="oc">${chr(x.topic,x.face,x.prop,null)}</div></div>`).join('');
- const list=st.map((x,i)=>`<li><b>${i+1}</b>${ed(`stickers.${i}.label`,'tl')}${x.grade==='rep'?'<em>대표</em>':x.grade==='rare'?'<em>레어</em>':''}<span>${ed(`stickers.${i}.desc`,'td')}</span></li>`).join('')+`<li class="hid"><b>?</b>${peek?ed('hidden','tl'):'<span class="tl">????</span>'}<em>히든</em><span>${peek?'2027의 한 단어':'2027.01.01 개봉'} <button id="peek">${peek?'다시 봉인':'미리 열어보기'}</button></span></li>`;
+ const list=st.map((x,i)=>`<li><b>${i+1}</b>${ed(`stickers.${i}.label`,'tl')}${x.grade==='rep'?'<em>대표</em>':x.grade==='rare'?'<em>레어</em>':''}<span class="ds">${ed(`stickers.${i}.desc`,'td')}</span></li>`).join('')+`<li class="hid"><b>?</b>${peek?ed('hidden','tl'):'<span class="tl">????</span>'}<em>히든</em><span class="ds">${peek?'2027의 한 단어':'2027.01.01 개봉'} <button id="peek">${peek?'다시 봉인':'미리 열어보기'}</button></span></li>`;
  const it=rank(R.topics).filter(k=>R.topics[k]>0).map(k=>`${k} ${R.topics[k]}%`).join(' · ');
  const rare=st.filter(x=>x.grade==='rare').length;
  const sheet=`<div class="pkg pk2 ${open?'':'sealed'}" id="cap-pkg">${head}<div class="sheet2">${GRID}<div class="ovs">${ovs}</div></div>${open?'':`<div class="seal"><button class="btn pink" id="openPack">개봉하기</button></div>`}</div>`+(open?`<ol class="tags">${list}</ol>`:'');
