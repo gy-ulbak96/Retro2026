@@ -439,33 +439,33 @@ const won=v=>v?Number(String(v).replace(/\D/g,'')).toLocaleString('ko-KR')+'원'
 
 /* questions */
 const Q=[
- {tag:1,id:'q11',q:'올해 처음 도전해 본 것은?',t:'text',ph:'테니스 레슨, 혼자 여행',hint:'쉼표로 여러 개'},
- {tag:1,id:'q12',q:'올해 가장 자주 간 장소는?',t:'text',ph:'회사 앞 헬스장'},
- {tag:1,id:'q13',q:'올해 가장 행복했던 순간은?',t:'area',ph:'친구들이랑 바다 보며 컵라면 먹던 날'},
- {tag:1,id:'q14',q:'올해 가장 잘한 선택은?',t:'area',ph:'미루던 PT 등록한 것'},
- {tag:1,id:'q15',q:'올해 가장 힘들었던 순간은?',t:'area',ph:'프로젝트 마감이 겹친 10월',scale:'q15s',sl:'얼마나 힘들었나요?'},
- {tag:1,id:'q16',q:'그때 나를 버티게 한 것은?',t:'area',ph:'퇴근 후 30분 산책'},
- {tag:1,id:'q17',q:'나에게 가장 잘 쓴 돈은?',t:'text',ph:'핸드드립 세트',num:'q17m'},
+ {tag:1,id:'q11',q:'올해 처음 도전해 본 것은?',t:'text',hint:'쉼표로 여러 개'},
+ {tag:1,id:'q12',q:'올해 가장 자주 간 장소는?',t:'text'},
+ {tag:1,id:'q13',q:'올해 가장 행복했던 순간은?',t:'area'},
+ {tag:1,id:'q14',q:'올해 가장 잘한 선택은?',t:'area'},
+ {tag:1,id:'q15',q:'올해 가장 힘들었던 순간은?',t:'area',scale:'q15s',sl:'얼마나 힘들었나요?'},
+ {tag:1,id:'q16',q:'그때 나를 버티게 한 것은?',t:'area'},
+ {tag:1,id:'q17',q:'나에게 가장 잘 쓴 돈은?',t:'text',num:'q17m'},
  {tag:1,id:'q18',q:'올해 시간을 가장 많이 쓴 것은?',t:'chips',max:2,hint:'최대 2개',opts:['일','운동','공부','사람','취미','휴식','집안일','SNS·영상']},
- {tag:1,id:'q19',q:'올해 가장 잘 쓴 시간은?',t:'area',ph:'주말 아침 혼자 책 읽던 시간'},
- {tag:1,id:'q110',q:'올해 가장 고마운 사람과 한마디',t:'text',ph:'엄마',msg:'q110m'},
+ {tag:1,id:'q19',q:'올해 가장 잘 쓴 시간은?',t:'area'},
+ {tag:1,id:'q110',q:'올해 가장 고마운 사람과 한마디',t:'text',msg:'q110m'},
  {tag:1,id:'q111s',q:'올해 나의 만족도는?',t:'none',stars:'q111s'},
- {tag:1,id:'q1o1',q:'올해 가장 좋았던 책은?',t:'text',ph:'',opt:1},
- {tag:1,id:'q1o2',q:'나만의 즐거움(취미·여행·덕질)은?',t:'text',ph:'',opt:1},
- {tag:1,id:'q1o3',q:'올해 나에게 생긴 가장 큰 변화는?',t:'area',ph:'',opt:1},
+ {tag:1,id:'q1o1',q:'올해 가장 좋았던 책은?',t:'text',opt:1},
+ {tag:1,id:'q1o2',q:'나만의 즐거움(취미·여행·덕질)은?',t:'text',opt:1},
+ {tag:1,id:'q1o3',q:'올해 나에게 생긴 가장 큰 변화는?',t:'area',opt:1},
  {tag:2,id:'q21',q:'연초에 세웠던 목표와 얼마나 이뤘는지',t:'goals',hint:'최대 5개'},
  {tag:2,id:'q22',q:'목표를 이룰 때 나는 주로?',t:'chips',max:1,opts:['차근차근 계획','일단 저지르기','함께하는 사람 덕분','마감 직전 몰아서']},
- {tag:2,id:'q23',q:'하고 싶었지만 못한 것은?',t:'text',ph:'일본어 시험'},
+ {tag:2,id:'q23',q:'하고 싶었지만 못한 것은?',t:'text'},
  {tag:2,id:'q24',q:'못한 가장 큰 이유는?',t:'chips',max:1,opts:['시간','체력·건강','우선순위에 밀림','두려움','돈','동기부여','기타']},
- {tag:2,id:'q25',q:'내년엔 그 이유를 어떻게 다뤄볼까?',t:'text',ph:'출근 전 20분을 고정으로 빼기'},
- {tag:2,id:'q26',q:'걱정했지만 생각보다 괜찮았던 일은?',t:'text',ph:'새 팀 적응'},
- {tag:2,id:'q27',q:'올해의 교훈 한 줄',t:'text',ph:'완벽보다 꾸준함'},
- {tag:3,id:'q31',q:'올해에서 이어서 키우고 싶은 것은?',t:'text',ph:'운동 습관'},
- {tag:3,id:'q32',q:'내년에 새로 도전하고 싶은 것은?',t:'text',ph:'하프 마라톤, 뜨개 가방',hint:'쉼표로 여러 개'},
- {tag:3,id:'q33',q:'내년에 그만두거나 덜 하고 싶은 것은?',t:'text',ph:'자기 전 쇼츠'},
+ {tag:2,id:'q25',q:'내년엔 그 이유를 어떻게 다뤄볼까?',t:'text'},
+ {tag:2,id:'q26',q:'걱정했지만 생각보다 괜찮았던 일은?',t:'text'},
+ {tag:2,id:'q27',q:'올해의 교훈 한 줄',t:'text'},
+ {tag:3,id:'q31',q:'올해에서 이어서 키우고 싶은 것은?',t:'text'},
+ {tag:3,id:'q32',q:'내년에 새로 도전하고 싶은 것은?',t:'text',hint:'쉼표로 여러 개'},
+ {tag:3,id:'q33',q:'내년에 그만두거나 덜 하고 싶은 것은?',t:'text'},
  {tag:3,id:'q34',q:'내년엔 각 영역을 어떻게 하고 싶어요?',t:'dirs',hint:'영역마다 하나씩 골라요. 목표가 있으면 한 줄 적어도 돼요'},
- {tag:3,id:'q35',q:'내년에 가장 이루고 싶은 목표 한 문장',t:'text',ph:'몸도 마음도 덜 흔들리는 사람 되기'},
- {tag:3,id:'q36',q:'1월에 바로 할 첫 걸음 하나',t:'text',ph:'1월 2일에 러닝화 사기'},
+ {tag:3,id:'q35',q:'내년에 가장 이루고 싶은 목표 한 문장',t:'text'},
+ {tag:3,id:'q36',q:'1월에 바로 할 첫 걸음 하나',t:'text'},
  {tag:3,id:'q37',q:'내년을 한 단어로',t:'word',opts:['꾸준함','균형','용기','쉼','성장','확장']}
 ];
 const DIRS=['늘리기','지키기','줄이기','새로 시작'];const DPH={건강:'하프 마라톤 완주 (선택)',일:'팀 리드 맡기 (선택)',공부:'JLPT N3 (선택)',관계:'한 달에 한 번 친구 (선택)',취미:'뜨개 가방 완성 (선택)',휴식:'주말 하루 비우기 (선택)',돈:'비상금 모으기 (선택)',도전:'첫 마라톤 (선택)'};
@@ -511,21 +511,21 @@ const $=id=>document.getElementById(id);
 function field(q){
  const v=A[q.id];
  let h='';
- if(q.t==='text')h=`<input type="text" id="${q.id}" data-a="${q.id}" placeholder="${esc(q.ph)}" value="${esc(v)}">`;
- if(q.t==='area')h=`<textarea id="${q.id}" data-a="${q.id}" placeholder="${esc(q.ph)}">${esc(v)}</textarea>`;
+ if(q.t==='text')h=`<input type="text" id="${q.id}" data-a="${q.id}"  value="${esc(v)}">`;
+ if(q.t==='area')h=`<textarea id="${q.id}" data-a="${q.id}" >${esc(v)}</textarea>`;
  if(q.t==='chips'||q.t==='word'){const sel=q.t==='word'?[v]:(v||[]);h=`<div class="chips">${q.opts.map(o=>`<button type="button" data-c="${q.id}" data-v="${esc(o)}" class="${sel.includes(o)?'on':''}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('')}</div>`;if(q.t==='word')h+=`<div class="sub"><input type="text" data-a="q37" placeholder="직접 쓰기" value="${esc(v)}" aria-label="내년 한 단어 직접 쓰기"></div>`}
- if(q.t==='goals'){const g=(v&&v.length)?v:[{t:'',p:0}];A.q21=g;h=g.map((x,i)=>`<div class="goal"><input type="text" data-g="${i}" placeholder="${i?'':'운동 주 3회'}" value="${esc(x.t)}" aria-label="목표 ${i+1}"><input type="range" min="0" max="100" step="10" data-gp="${i}" value="${x.p}" aria-label="목표 ${i+1} 달성률"><b id="gp${i}">${x.p}%</b><button type="button" class="x" data-gx="${i}" aria-label="목표 삭제">×</button></div>`).join('')+(g.length<5?'<button type="button" class="btn ghost" id="gAdd">+ 목표 추가</button>':'')}
- if(q.t==='dirs')h=TOP.map(t=>{const cur=getP(A,'q34d.'+t),tx=getP(A,'q34.'+t);return `<div class="dir"><span class="dl">${t}</span><div class="chips">${DIRS.map(o=>`<button type="button" data-dr="${t}" data-v="${o}" class="${cur===o?'on':''}" aria-pressed="${cur===o}">${o}</button>`).join('')}</div><input type="text" data-a="q34.${t}" placeholder="${esc(DPH[t])}" value="${esc(tx)}" aria-label="${t} 목표 (선택)"></div>`}).join('');
- if(q.t==='areas')h=AREAS.map(([k,l,p])=>`<div class="area"><span>${l}</span><input type="text" data-a="q34.${k}" placeholder="${p}" value="${esc(getP(A,'q34.'+k))}" aria-label="${l} 목표"></div>`).join('');
+ if(q.t==='goals'){const g=(v&&v.length)?v:[{t:'',p:0}];A.q21=g;h=g.map((x,i)=>`<div class="goal"><input type="text" data-g="${i}"  value="${esc(x.t)}" aria-label="목표 ${i+1}"><input type="range" min="0" max="100" step="10" data-gp="${i}" value="${x.p}" aria-label="목표 ${i+1} 달성률"><b id="gp${i}">${x.p}%</b><button type="button" class="x" data-gx="${i}" aria-label="목표 삭제">×</button></div>`).join('')+(g.length<5?'<button type="button" class="btn ghost" id="gAdd">+ 목표 추가</button>':'')}
+ if(q.t==='dirs')h=TOP.map(t=>{const cur=getP(A,'q34d.'+t),tx=getP(A,'q34.'+t);return `<div class="dir"><span class="dl">${t}</span><div class="chips">${DIRS.map(o=>`<button type="button" data-dr="${t}" data-v="${o}" class="${cur===o?'on':''}" aria-pressed="${cur===o}">${o}</button>`).join('')}</div><input type="text" data-a="q34.${t}" placeholder="목표 한 줄 (선택)" value="${esc(tx)}" aria-label="${t} 목표 (선택)"></div>`}).join('');
+ if(q.t==='areas')h=AREAS.map(([k,l,p])=>`<div class="area"><span>${l}</span><input type="text" data-a="q34.${k}"  value="${esc(getP(A,'q34.'+k))}" aria-label="${l} 목표"></div>`).join('');
  if(q.scale){const s=A[q.scale]||0;h+=`<div class="sub">${q.sl}<div class="chips">${[1,2,3,4,5].map(n=>`<button type="button" data-s="${q.scale}" data-v="${n}" class="${s==n?'on':''}">${n}</button>`).join('')}</div></div>`}
  if(q.stars){const s=A[q.stars]||0;h+=`<div class="sub">${q.t==='none'?'':'올해 만족도'}<div class="chips">${[1,2,3,4,5].map(n=>`<button type="button" data-s="${q.stars}" data-v="${n}" class="${s>=n?'on':''}" aria-label="별 ${n}개">★</button>`).join('')}</div></div>`}
  if(q.num)h+=`<div class="sub"><input type="number" inputmode="numeric" data-a="${q.num}" placeholder="금액 (선택)" value="${esc(A[q.num])}" aria-label="금액"></div>`;
- if(q.msg)h+=`<div class="sub" style="display:block"><input type="text" data-a="${q.msg}" placeholder="한마디: 반찬 덕분에 살았어" value="${esc(A[q.msg])}" aria-label="한마디"></div>`;
+ if(q.msg)h+=`<div class="sub" style="display:block"><input type="text" data-a="${q.msg}" placeholder="한마디 (선택)" value="${esc(A[q.msg])}" aria-label="한마디"></div>`;
  return `<div class="q"><label class="ql" for="${q.id}">${esc(q.q)} ${q.hint?`<small>${q.hint}</small>`:''}</label>${h}</div>`;
 }
 function renderForm(){
  const f=$('form');
- if(step===0){f.innerHTML=`<div class="qhead"><div><h2>먼저 이름을 알려 주세요</h2><p>영수증과 스티커팩에 들어가요. 답은 이 브라우저에만 임시 저장돼요.</p></div></div><div class="q"><label class="ql" for="name">이름(닉네임)</label><input type="text" id="name" data-a="name" placeholder="지윤" value="${esc(A.name)}"></div><div class="nav"><span></span><button class="btn" data-go="1">시작</button></div>`;return}
+ if(step===0){f.innerHTML=`<div class="qhead"><div><h2>먼저 이름을 알려 주세요</h2><p>영수증과 스티커팩에 들어가요. 답은 이 브라우저에만 임시 저장돼요.</p></div></div><div class="q"><label class="ql" for="name">이름(닉네임)</label><input type="text" id="name" data-a="name"  value="${esc(A.name)}"></div><div class="nav"><span></span><button class="btn" data-go="1">시작</button></div>`;return}
  const qs=Q.filter(q=>q.tag===step);
  f.innerHTML=`<div class="qhead"><div><h2>${TAGS[step][0]}</h2><p>${TAGS[step][1]} 모르겠으면 비워 두고 넘어가도 돼요.</p></div></div>`+qs.filter(q=>!q.opt).map(field).join('')+(qs.some(q=>q.opt)?`<details class="more"><summary>더 써보기 (선택)</summary>${qs.filter(q=>q.opt).map(field).join('')}</details>`:'')+`<div class="nav"><button class="btn ghost" data-go="${step-1}">이전</button>${step<3?`<button class="btn" data-go="${step+1}">다음</button>`:(EXT?'':`<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="ppTog">프롬프트로 결과 받기</button><button class="btn pink" id="make">결과 만들기</button></span>`)}</div>`+(step===3&&pp?ppPanel():'');
 }
