@@ -29,13 +29,15 @@
 ## hand/ — 소품을 쥐는 손 (8개)
 동물 이름 그대로. 예: `hand/rabbit.png`. 손 테두리 스케치 하나에 동물별 손 색을 채워 만든 파일이에요. 항상 소품 위에 올라가요.
 
-## prop/ — 소품 (30개)
-dumbbell(아령) runshoe(러닝화) tennis(테니스 라켓) laptop(노트북) briefcase(서류가방)
-book(책) pencil(연필) heart(하트) letter(편지) yarn(털실)
-brush(붓) camera(카메라) music(음표) coffee(커피잔) ramen(컵라면)
-headphones(헤드폰) moon(달) plant(화분) coin(동전) house(집)
-suitcase(캐리어) flag(깃발) wave(바다) trophy(트로피) star(별)
-calendar(달력) phone(휴대폰) gift(선물) clock(시계) medal(메달)
+## prop/ — 소품 (36개)
+dumbbell(아령) runshoe(러닝화) tennis(테니스) medal(메달·트로피) laptop(노트북) briefcase(사원증·서류가방)
+calendar(할 일 목록) book(책) pencil(공부·시험) heart(하트) letter(편지) gift(선물)
+yarn(털실) brush(붓·물감) camera(카메라·사진) music(음악) coffee(커피) moon(달·밤)
+ramen(컵라면·주먹밥) headphones(헤드폰) plant(식물) coin(돈·주식·부동산) house(집) suitcase(캐리어·비행기)
+phone(휴대폰) flag(깃발) star(별) movie(영화) game(게임) pet(반려동물)
+car(자동차) wedding(결혼·반지) salad(샐러드) beer(맥주·모임) umbrella(우산) baby(아기)
+
+번호, 주제, 연결 단어는 `retro2026-guide/소품-목록.md`에 정리돼 있어요.
 
 ## propbg/ — 소품별 배경 (선택)
 소품 이름 그대로. 예: `propbg/coffee.png`는 커피잔이 나올 때만 함께 나와요.
