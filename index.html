@@ -8,11 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Dancing Peoples Web";src:url(fonts/DancingPeoples-web.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"A2Z";src:url(fonts/A2Z-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"A2Z";src:url(fonts/A2Z-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"NeoDunggeunmo";src:url(fonts/NeoDunggeunmo.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12131c);--ink:light-dark(#1d1b26,#f1f1f6);--mute:light-dark(#6b6878,#a5a3b4);--line:light-dark(#e6e4ee,#2b2c3a);--card:light-dark(#f6f5fb,#1b1c28);--band:light-dark(#2b3fe0,#1d2aa8);--pink:#ff4f9a;--yel:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{word-break:keep-all;overflow-wrap:anywhere;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
+body{word-break:keep-all;overflow-wrap:anywhere;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "A2Z","Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dancing Peoples Web",Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
@@ -119,7 +123,7 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .type svg{width:clamp(110px,22vw,170px)}
 .type .k{opacity:.85}
 .type h2{font-size:clamp(32px,6vw,50px);margin:6px 0}
-.type .s{font-family:Jua;font-size:20px;color:var(--yel)}
+.type .s{font-family:"Dancing Peoples Web",Jua;font-size:20px;color:var(--yel)}
 .type p{margin:10px 0 0;max-width:34em}
 @media(max-width:560px){.type{grid-template-columns:1fr;text-align:center}.type svg{margin:0 auto}}
 </style>
@@ -127,7 +131,7 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 </main>
 
 <style>
-.rc{max-width:460px;margin:0 auto;background:#fff;color:#1d1b26;font:14.5px/1.55 "Nanum Gothic Coding","Gowun Dodum",monospace;padding:26px 22px 22px;position:relative;box-shadow:0 18px 40px -18px rgba(20,20,60,.35);
+.rc{max-width:460px;margin:0 auto;background:#fff;color:#1d1b26;font:14.5px/1.55 "NeoDunggeunmo","Nanum Gothic Coding",monospace;padding:26px 22px 22px;position:relative;box-shadow:0 18px 40px -18px rgba(20,20,60,.35);
 }
 .zz{position:absolute;left:0;width:100%;height:12px;display:block}.zz.t{top:-11px}.zz.b{bottom:-11px;transform:scaleY(-1)}
 .rc-h{text-align:center;margin-bottom:6px}
@@ -150,7 +154,7 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .rc .rec>span{display:block;color:#555;font-size:13px;padding-left:1.4em}
 .bc{display:block;margin:10px auto 4px;width:80%;height:42px}
 .rc .lesson{text-align:center;font-weight:700}
-.stamp{position:absolute;right:18px;top:64px;transform:rotate(12deg);border:3px solid var(--pink);color:var(--pink);font:700 13px/1.1 Jua;padding:6px 8px;border-radius:8px;opacity:.85}
+.stamp{position:absolute;right:18px;top:64px;transform:rotate(12deg);border:3px solid var(--pink);color:var(--pink);font:700 13px/1.1 "Dancing Peoples Web",Jua;padding:6px 8px;border-radius:8px;opacity:.85}
 </style>
 
 <style>
@@ -171,13 +175,13 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 
 <style>
 .mhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
-.mhead .w{font-family:Jua;font-size:28px;background:var(--pink);color:#fff;padding:2px 16px;border-radius:999px}
+.mhead .w{font-family:"Dancing Peoples Web",Jua;font-size:28px;background:var(--pink);color:#fff;padding:2px 16px;border-radius:999px}
 .mhead .f{background:var(--card);border-radius:12px;padding:8px 12px}
 .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:660px;background:#fff;padding:10px;border-radius:14px}
 .mb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#e2e0ea;padding:3px;border-radius:12px}
 .mc{background:#fff;color:#1d1b26;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;padding:4px;border-radius:7px;overflow-wrap:anywhere;overflow:hidden}
-.mc.goal{font-family:Jua;font-size:14px;color:#1d1b26}
-.mc.core{font-family:Jua;font-size:14px;background:#1d1b26;color:#fff}
+.mc.goal{font-family:"Dancing Peoples Web",Jua;font-size:14px;color:#1d1b26}
+.mc.core{font-family:"Dancing Peoples Web",Jua;font-size:14px;background:#1d1b26;color:#fff}
 .mc.rec{outline:2px dashed #1d1b26;outline-offset:-5px}
 .mnote{color:var(--mute);font-size:14px;margin-top:10px}
 .swipe{display:none;color:var(--ink);font-weight:700}@media(max-width:700px){.swipe{display:inline}}
@@ -194,9 +198,9 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .sheet{background:var(--card);border-radius:24px;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px;align-items:start}
 .stk{background:#fff;color:#1d1b26;border-radius:22px;padding:10px 8px 12px;text-align:center;box-shadow:0 0 0 3px #fff,0 6px 14px -6px rgba(0,0,0,.35);position:relative;transform:rotate(var(--r))}
 .stk svg{width:78%;display:block;margin:0 auto}
-.stk .l{font-family:Jua;font-size:17px;line-height:1.15;display:block;margin-top:2px}
+.stk .l{font-family:"Dancing Peoples Web",Jua;font-size:17px;line-height:1.15;display:block;margin-top:2px}
 .stk .s{font-size:12px;color:#666;display:block;margin-top:2px}
-.stk .g{position:absolute;top:-8px;left:-6px;font:12px Jua;padding:2px 8px;border-radius:999px;background:var(--yel);color:#1d1b26}
+.stk .g{position:absolute;top:-8px;left:-6px;font:12px "Dancing Peoples Web",Jua;padding:2px 8px;border-radius:999px;background:var(--yel);color:#1d1b26}
 .stk.rep{grid-column:span 2;grid-row:span 2}
 .stk.rep .l{font-size:24px}
 .stk.rep .g{background:var(--pink);color:#fff}
@@ -208,11 +212,11 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .pkg{position:relative;max-width:640px;margin:0 auto;background:#fff;color:#1d1b26;border-radius:6px;box-shadow:0 20px 40px -18px rgba(30,30,60,.35),0 0 0 1px rgba(0,0,0,.06);overflow:hidden}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:34px 22px 14px;position:relative}
 .hole{position:absolute;left:50%;top:10px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
-.pt b{display:block;font:400 clamp(22px,4.5vw,30px)/1.15 Jua}
+.pt b{display:block;font:400 clamp(22px,4.5vw,30px)/1.15 "Dancing Peoples Web",Jua}
 .pt small{font-size:12px;opacity:.7}
 .pm{position:relative;width:78px}
 .pm svg{width:100%;display:block}
-.mini-bub{position:absolute;top:-16px;right:-6px;background:#fff;border:2px solid #1d1b26;border-radius:12px;font:12px Jua;padding:1px 7px}
+.mini-bub{position:absolute;top:-16px;right:-6px;background:#fff;border:2px solid #1d1b26;border-radius:12px;font:12px "Dancing Peoples Web",Jua;padding:1px 7px}
 .sh{background:#f6f6f2;padding:22px 16px 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));grid-auto-flow:dense;gap:14px 10px;align-items:center}
 .sk{position:relative;transform:rotate(var(--r));text-align:center;padding:4px}
 .sk.big{grid-column:span 2;grid-row:span 2}
@@ -222,9 +226,9 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .bub{position:relative;width:78%;margin:0 0 0 auto;z-index:1;filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 3px rgba(0,0,0,.15))}
 .bub.solo{width:100%;margin:0 auto}
 .bub svg{display:block;width:100%;stroke:#1d1b26;stroke-width:2.5}
-.bt{position:absolute;inset:6% 10% 22%;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.15 Jua;color:#1d1b26;overflow:hidden}
+.bt{position:absolute;inset:6% 10% 22%;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.15 "Dancing Peoples Web",Jua;color:#1d1b26;overflow:hidden}
 .sk.big .bt{font-size:22px}
-.scr{display:block;font:13px/1.25 "Gaegu","Gowun Dodum",sans-serif;color:#555;margin-top:2px}
+.scr{display:block;font:13px/1.25 "A2Z","Gowun Dodum",sans-serif;color:#555;margin-top:2px}
 .dc{position:absolute;width:22px;height:22px;filter:drop-shadow(0 0 1.5px #fff)}
 .dc.tr{top:-4px;right:2px}.dc.bl{bottom:6px;left:0}.dc.tl{top:30%;left:-4px}.dc.br{bottom:4px;right:-2px}
 .sk.hd button{margin-top:6px;min-height:40px;border-radius:999px;border:0;background:#1d1b26;color:#fff;padding:0 12px;font-size:13px}
@@ -233,8 +237,8 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 @media(max-width:480px){.sh{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pk2{border-radius:4px;background:#fff;max-width:600px}
 .ph2{background:#1e7a3c;color:#fff;padding:14px 20px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ph2 b{font:700 clamp(26px,6.4vw,40px)/1 "Gaegu","Jua",sans-serif;letter-spacing:.06em}
-.ph2 small{font:700 15px "Gaegu",sans-serif;opacity:.85}
+.ph2 b{font:700 clamp(26px,6.4vw,40px)/1 "Dancing Peoples Web",Jua,sans-serif;letter-spacing:.06em}
+.ph2 small{font:15px "Dancing Peoples Web",Jua,sans-serif;opacity:.85}
 .sheet2{position:relative;background:#fff;padding:16px 16px 34px;overflow:hidden}
 .gridbg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ovs{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3%}
@@ -247,18 +251,43 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .tags{list-style:none;margin:16px auto 0;padding:0;max-width:600px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:6px 14px}
 .tags li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .tags li>b{width:1.4em;flex:none}
-.tags li>b{font:16px Jua;color:#1e7a3c}
-.tags .tl{font:17px Jua}
-.tags em{white-space:nowrap;font:12px Jua;font-style:normal;background:var(--yel);color:#1d1b26;border-radius:999px;padding:1px 7px;justify-self:start}
+.tags li>b{font:16px "Dancing Peoples Web",Jua;color:#1e7a3c}
+.tags .tl{font:17px "Dancing Peoples Web",Jua}
+.tags em{white-space:nowrap;font:12px "Dancing Peoples Web",Jua;font-style:normal;background:var(--yel);color:#1d1b26;border-radius:999px;padding:1px 7px;justify-self:start}
 .tags li>.ds{flex-basis:100%;padding-left:calc(1.4em + 8px);color:var(--mute);font-size:14px}
 .tags .hid button{min-height:32px;border-radius:999px;border:0;background:#1d1b26;color:#fff;padding:0 10px;font-size:12px;margin-left:6px}
+.gdh{max-width:600px;margin:28px auto 10px}
+.manual{max-width:600px;margin:0 auto;background:#fffdf6;color:#2b2b2b;border:2px solid #2b2b2b;border-radius:6px;padding:0 0 18px;font-family:"A2Z","Gowun Dodum",sans-serif}
+.manual .mh{background:#1e7a3c;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.manual .mh b{font:24px "Dancing Peoples Web",Jua,sans-serif}
+.manual .mh small{font-size:12px;opacity:.85;letter-spacing:.04em}
+.manual ol{list-style:none;margin:0;padding:6px 16px}
+.manual li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1.5px dashed #c9c4b5}
+.manual .mt{position:relative;display:block;width:64px;height:66px}
+.manual .mt .blob{width:100%;height:100%;display:block}
+.manual .mt .oc{position:absolute;inset:4%}
+.manual .mt .oc svg{width:100%;height:100%;display:block}
+.manual .mt.q{display:grid;place-items:center;font:28px "Dancing Peoples Web",Jua;background:#ecebf2;border-radius:50%}
+.manual p{margin:0}
+.manual .mn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.manual .mn>b{font:13px "NeoDunggeunmo",monospace;color:#1e7a3c}
+.manual .tl{font:18px "Dancing Peoples Web",Jua,sans-serif}
+.manual em{white-space:nowrap;font:12px "Dancing Peoples Web",Jua;font-style:normal;background:var(--yel);border-radius:999px;padding:1px 8px}
+.manual .ms{font-size:14px;line-height:1.5;margin-top:3px}
+.manual .mu{font-size:13px;color:#6b6656;margin-top:3px}
+.manual .mu button{min-height:34px;border-radius:999px;border:0;background:#1d1b26;color:#fff;padding:0 12px;font-size:12px}
+.manual .mf{margin:14px 16px 0;padding-top:12px;border-top:2px solid #2b2b2b}
+.manual .mi{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 10px;font-size:13px}
+.manual .mi b{color:#6b6656;font-weight:400}
+.manual .mw{margin-top:10px;font-size:12.5px;color:#6b6656}
+.capturing .manual button{visibility:hidden}
 .parts{margin-top:18px;background:var(--card);border-radius:18px;padding:12px 16px}
 .parts summary{cursor:pointer;font-weight:700;min-height:32px}
-.parts h4{font:18px Jua;margin:14px 0 8px}
+.parts h4{font:18px "Dancing Peoples Web",Jua;margin:14px 0 8px}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 .pg figure{margin:0;background:#fff;color:#1d1b26;border-radius:14px;padding:6px;text-align:center;font-size:12px}
 .pg svg{width:100%;height:auto;display:block}
-.pr{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}.pr>span{font:16px Jua}
+.pr{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}.pr>span{font:16px "Dancing Peoples Web",Jua}
 @media(max-width:480px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
@@ -422,7 +451,7 @@ mandala:{center:'몸도 마음도 덜 흔들리는 사람',goals:[
 {title:'쇼츠 줄이기',topic:'휴식',actions:['앱 시간 제한','침대에 폰 금지','충전기 거실로','자기 전 독서','주간 사용 확인','알림 끄기','대체 스트레칭','쇼츠 없는 날']},
 {title:'뜨개 가방 완성',topic:'취미',actions:['도안 고르기','실 구매','주 2회 30분','유튜브 강의','진행 기록','3월까지 완성','완성품 사진','다음 작품']},
 {title:'재정 점검',topic:'돈',rec:true,actions:['분기 1회 점검','고정 지출 정리','구독 점검','비상금 목표','가계부 앱','연말정산 미리','저축 자동이체','함께 재정 대화']}]},
-stickers:[{label:'움직이는 나',desc:'올해 가장 많이 나온 키워드',topic:'건강',grade:'rep',face:'proud',prop:'runshoe',bg:'star'},{label:'강릉 컵라면',desc:'친구들이랑 바다 보며',topic:'관계',grade:'rare',face:'moved',prop:'ramen',bg:'cloud'},{label:'완벽보다 꾸준',desc:'올해의 교훈',topic:'휴식',grade:'rare',face:'determined',prop:'calendar',bg:'circle'},{label:'테니스 입문',desc:'처음 도전',topic:'취미',grade:'normal',face:'smile',prop:'tennis',bg:'circle'},{label:'혼자 제주',desc:'처음 도전',topic:'도전',grade:'normal',face:'wink',prop:'suitcase',bg:'cloud'},{label:'헬스장 단골',desc:'가장 자주 간 곳',topic:'건강',grade:'normal',face:'determined',prop:'dumbbell',bg:'circle'},{label:'PT 등록',desc:'올해 가장 잘한 선택',topic:'건강',grade:'normal',face:'proud',prop:'medal',bg:'star'},{label:'30분 산책',desc:'나를 버티게 한 것',topic:'휴식',grade:'normal',face:'sleepy',prop:'moon',bg:'cloud'},{label:'핸드드립',desc:'가장 잘 쓴 89,000원',topic:'취미',grade:'normal',face:'smile',prop:'coffee',bg:'circle'},{label:'엄마 반찬',desc:'고마운 사람',topic:'관계',grade:'normal',face:'moved',prop:'heart',bg:'heart'},{label:'주 3회 운동',desc:'가장 많이 이룬 목표 80%',topic:'건강',grade:'normal',face:'proud',prop:'calendar',bg:'star'}]};
+stickers:[{label:'움직이는 나',desc:'올해 가장 많이 나온 키워드',topic:'건강',grade:'rep',face:'proud',prop:'runshoe',bg:'star',story:"헬스장, PT, 산책까지 올해 답 곳곳에 '움직임'이 가장 많이 나왔어요.",use:'다이어리 첫 장에'},{label:'강릉 컵라면',desc:'친구들이랑 바다 보며',topic:'관계',grade:'rare',face:'moved',prop:'ramen',bg:'cloud',story:"친구들이랑 강릉 바다 보며 컵라면 먹던 날, 올해 가장 행복했던 순간이에요.",use:'기운이 없는 날에'},{label:'완벽보다 꾸준',desc:'올해의 교훈',topic:'휴식',grade:'rare',face:'determined',prop:'calendar',bg:'circle',story:"'완벽보다 꾸준함', 지윤이 올해 직접 찾은 교훈이에요.",use:'망설여질 때'},{label:'테니스 입문',desc:'처음 도전',topic:'취미',grade:'normal',face:'smile',prop:'tennis',bg:'circle',story:"올해 처음 라켓을 잡아 본 용기를 담았어요.",use:'새로운 걸 시작할 때'},{label:'혼자 제주',desc:'처음 도전',topic:'도전',grade:'normal',face:'wink',prop:'suitcase',bg:'cloud',story:"혼자 떠난 첫 제주 여행, 혼자서도 괜찮다는 걸 알게 됐어요.",use:'혼자 있고 싶은 날에'},{label:'헬스장 단골',desc:'가장 자주 간 곳',topic:'건강',grade:'normal',face:'determined',prop:'dumbbell',bg:'circle',story:"회사 앞 헬스장, 올해 가장 자주 간 곳이에요.",use:'운동 가기 싫은 날에'},{label:'PT 등록',desc:'올해 가장 잘한 선택',topic:'건강',grade:'normal',face:'proud',prop:'medal',bg:'star',story:"미루던 PT를 드디어 등록한 것, 올해 가장 잘한 선택이에요.",use:'나를 의심할 때'},{label:'30분 산책',desc:'나를 버티게 한 것',topic:'휴식',grade:'normal',face:'sleepy',prop:'moon',bg:'cloud',story:"10월 마감 시즌을 버티게 해 준 퇴근 후 30분 산책이에요.",use:'지친 날 밤에'},{label:'핸드드립',desc:'가장 잘 쓴 89,000원',topic:'취미',grade:'normal',face:'smile',prop:'coffee',bg:'circle',story:"89,000원으로 산 핸드드립 세트, 매일 아침을 바꿔 줬어요.",use:'소비가 고민될 때'},{label:'엄마 반찬',desc:'고마운 사람',topic:'관계',grade:'normal',face:'moved',prop:'heart',bg:'heart',story:"'반찬 덕분에 살았어' — 올해 가장 고마운 사람, 엄마.",use:'고맙다고 말하고 싶을 때'},{label:'주 3회 운동',desc:'가장 많이 이룬 목표 80%',topic:'건강',grade:'normal',face:'proud',prop:'calendar',bg:'star',story:"연초 목표 중 가장 많이 이룬 80%, 주 3회 운동이에요.",use:'포기하고 싶을 때'}]};
 
 /* state */
 const EXT=!(window.claude&&window.claude.use);
@@ -545,7 +574,7 @@ function local(){
  const pp=t=>{t=String(t||'').toLowerCase();const m=KP.find(([k])=>k.split('|').some(w=>t.includes(w)));return m?m[1]:null};
  const st=[{label:REP[top],desc:'올해 가장 많이 나온 키워드',topic:top,grade:'rep',face:'proud',prop:DEFP[top],bg:'star'}];
  const FC={'가장 행복했던 순간':'moved','올해의 교훈':'determined','처음 도전':'wink','올해 가장 잘한 선택':'proud','나를 버티게 한 것':'sleepy'};const BGS=['circle','cloud','star','heart'];
- const pushS=(t,d,gr='normal')=>{if(t)st.push({label:short(t,8),desc:d,topic:cls(t)[0]||top,grade:gr,face:FC[d]||(d.startsWith('가장 많이')?'proud':'smile'),prop:pp(t),bg:gr==='rare'?'cloud':BGS[st.length%4]})};
+ const pushS=(t,d,gr='normal')=>{if(t)st.push({label:short(t,8),desc:d,story:`'${String(t).trim()}'에서 나온 스티커예요.`,topic:cls(t)[0]||top,grade:gr,face:FC[d]||(d.startsWith('가장 많이')?'proud':'smile'),prop:pp(t),bg:gr==='rare'?'cloud':BGS[st.length%4]})};
  pushS(A.q13,'가장 행복했던 순간','rare');pushS(A.q27,'올해의 교훈','rare');split(A.q11).forEach(x=>pushS(x,'처음 도전'));pushS(A.q12,'가장 자주 간 곳');pushS(A.q14,'올해 가장 잘한 선택');pushS(A.q16,'나를 버티게 한 것');pushS(A.q17,won(A.q17m)?'가장 잘 쓴 '+won(A.q17m):'가장 잘 쓴 돈');if(A.q110)st.push({label:short(A.q110,6)+' 고마워',desc:short(A.q110m,16)||'고마운 사람',topic:'관계',grade:'normal',face:'moved',prop:pp(A.q110m)||'letter',bg:'heart'});if(hi)pushS(hi.t,`가장 많이 이룬 목표 ${hi.p}%`);
  return {topics,next,type:{mod:MOD[top],sub:'부캐는 '+MOD[yr[1]]+' 사람',desc:`${NDESC[noun]}. 올해 답에서 가장 많이 나온 주제는 '${top}'이었어요. ${A.q111?`'${A.q111}', 딱 그런 한 해였어요.`:''}`},
  receipt:{store:A.q12?short(A.q12,12)+' 점':'2026 회고 점',best:best.slice(0,5),misses:misses.slice(0,4),refunds:split(A.q33),canceled:A.q26?[short(A.q26)+' 걱정']:[],bestTime:short(A.q19,16),recommend:rec.slice(0,4)},
@@ -581,7 +610,7 @@ function prompt(){
 "receipt":{"store":"자주 간 장소를 짧게 + ' 점'","best":[{"item":"12자 이내 품목명","note":"짧은 메모"}] 3~5개 (잘한 선택, 잘 쓴 돈+금액, 달성률 70% 이상 목표, 버팀목에서),"misses":[{"item":"","note":""}] 2~4개 (달성률 50% 미만 목표+사유, 못한 것, 힘들었던 시기+힘듦 ●○ 5칸),"refunds":["버릴 습관 짧게"],"canceled":["괜찮았던 걱정 짧게 + ' 걱정'"],"bestTime":"가장 잘 쓴 시간 짧게","recommend":[{"name":"상품 이름처럼 (예: 출근 전 20분 정기권, 일본어 재도전 키트, 재정 점검 입문팩)","why":"한 줄 이유"}] 3~4개, 근거는 못한 이유와 그 해결책, 달성률이 가장 낮은 목표, 많이 쓴 시간과 잘 쓴 시간의 차이, 비중 0%이거나 가장 낮은 주제},
 "insights":[{"title":"핵심을 담은 제목","evidence":"답에서 찾은 구체적 근거 1~2문장 (숫자·표현 인용)","meaning":"해석 2문장, 이 사람에게 맞는 통찰","suggest":"내년에 해 볼 구체적인 제안 1문장"}] 5~7개. 관점: 관심 지도(올해 vs 내년 비중 변화), 시간의 진실(많이 쓴 시간 vs 잘 쓴 시간), 에너지원(행복·잘한 선택·버팀목의 공통점), 목표 패턴(달성률 높은/낮은 목표의 차이와 방식·이유), 도전 성향, 이어진 줄·끊긴 줄(올해 아쉬운 것이 내년 계획에 있는지), 빈칸(0% 주제). 근거가 약한 관점은 빼.
 "mandala":{"center":"내년 목표 한 문장을 18자 이내로","goals":[{"title":"10자 이내 세부목표","topic":"주제","rec":답에 없고 추천이면 true 아니면 false,"actions":["각 10자 이내 실천", 정확히 8개]}] 정확히 8개},
-"stickers":[{"label":"2~7자 키워드","desc":"14자 안팎 설명","topic":"주제","grade":"rep 또는 rare 또는 normal","face":"표정 id","prop":"소품 id"}] 정확히 10개}
+"stickers":[{"label":"2~7자 키워드","desc":"14자 안팎 설명","topic":"주제","grade":"rep 또는 rare 또는 normal","face":"표정 id","prop":"소품 id","story":"이 스티커가 나온 이야기 한 문장, 답의 표현을 인용해 다정하게","use":"이럴 때 붙이세요 — 짧은 상황 하나 (15자 안팎)"}] 정확히 10개}
 만다라트 세부목표 순서: 영역별 목표 → 이어갈 것 → 새 도전 → 올해 못한 것(재도전) → 잘 쓴 시간 늘리기 → 버릴 습관(덜 하기) → 부족한 주제(추천). 1월 첫 걸음은 관련 목표의 actions 첫 칸에, '그 이유를 내년엔 어떻게' 답은 재도전 목표의 actions 첫 칸에 넣어. 실천은 구체적이고 측정 가능하게.
 스티커는 정확히 10개: rep 1개(답 전체에서 가장 많이 나온 키워드를 '○○하는 나'처럼), rare 2개(가장 행복했던 순간, 교훈), 나머지 normal 7개(처음 도전한 것 각각, 단골 장소, 잘한 선택, 버팀목, 잘 쓴 돈, 고마운 사람, 가장 많이 이룬 목표).
 스티커 캐릭터 부품은 키워드 내용과 감정에 가장 잘 어울리는 것을 아래 목록의 id로만 골라. 같은 소품이 겹치지 않게.
@@ -676,12 +705,20 @@ function pack(){
  const st=R.stickers.slice(0,10);
  const head=`<div class="ph2"><b>MYLIFE STICKERPACK!</b><small>${esc(name)} · 2026</small></div>`;
  const ovs=st.map((x,i)=>`<div class="ov" style="--r:${[-3,2,-2,3,-1,2,-3,1,2,-2][i%10]}deg">${blob(i,OPAL[i%10])}<div class="oc">${chr(x.topic,x.face,x.prop,null)}</div></div>`).join('');
- const list=st.map((x,i)=>`<li><b>${i+1}</b>${ed(`stickers.${i}.label`,'tl')}${x.grade==='rep'?'<em>대표</em>':x.grade==='rare'?'<em>레어</em>':''}<span class="ds">${ed(`stickers.${i}.desc`,'td')}</span></li>`).join('')+`<li class="hid"><b>?</b>${peek?ed('hidden','tl'):'<span class="tl">????</span>'}<em>히든</em><span class="ds">${peek?'2027의 한 단어':'2027.01.01 개봉'} <button id="peek">${peek?'다시 봉인':'미리 열어보기'}</button></span></li>`;
+ const USE={'올해 가장 많이 나온 키워드':'다이어리 첫 장에','가장 행복했던 순간':'기운이 없는 날에','올해의 교훈':'망설여질 때','처음 도전':'새로운 걸 시작할 때','가장 자주 간 곳':'익숙한 곳이 그리울 때','올해 가장 잘한 선택':'나를 의심할 때','나를 버티게 한 것':'지친 날 밤에','고마운 사람':'고맙다고 말하고 싶을 때'};
+ const useOf=x=>x.use||USE[x.desc]||(String(x.desc||'').includes('잘 쓴')?'소비가 고민될 때':String(x.desc||'').includes('목표')?'포기하고 싶을 때':'생각날 때 언제든');
+ st.forEach(x=>{if(x.use==null)x.use=useOf(x);if(x.story==null)x.story=x.desc||''});
+ const mini=(x,i)=>`<span class="mt">${blob(100+i,OPAL[i%10])}<span class="oc">${chr(x.topic,x.face,x.prop,null)}</span></span>`;
+ const entries=st.map((x,i)=>`<li>${mini(x,i)}<div><p class="mn"><b>No.${i+1}</b>${ed(`stickers.${i}.label`,'tl')}${x.grade==='rep'?'<em>대표</em>':x.grade==='rare'?'<em>레어</em>':''}</p><p class="ms">${ed(`stickers.${i}.story`)}</p><p class="mu">☞ 이럴 때 붙이세요: ${ed(`stickers.${i}.use`)}</p></div></li>`).join('')
+  +`<li class="hid"><span class="mt q">?</span><div><p class="mn"><b>No.?</b>${peek?ed('hidden','tl'):'<span class="tl">????</span>'}<em>히든</em></p><p class="ms">${peek?'내년의 나에게 보내는 한 단어예요.':'2027년 1월 1일에 열어 보세요.'}</p><p class="mu"><button id="peek">${peek?'다시 봉인':'미리 열어보기'}</button></p></div></li>`;
  const it=rank(R.topics).filter(k=>R.topics[k]>0).map(k=>`${k} ${R.topics[k]}%`).join(' · ');
  const rare=st.filter(x=>x.grade==='rare').length;
- const sheet=`<div class="pkg pk2 ${open?'':'sealed'}" id="cap-pkg">${head}<div class="sheet2">${GRID}<div class="ovs">${ovs}</div></div>${open?'':`<div class="seal"><button class="btn pink" id="openPack">개봉하기</button></div>`}</div>`+(open?`<ol class="tags">${list}</ol>`:'');
- return sheet+(open?`<div class="label"><b>제품명</b><span>${esc(name)}의 2026 스티커</span><b>부제</b><span>${esc(R.type.mod)} ${esc(R.type.noun)} 에디션</span><b>구성</b><span>키워드 스티커 ${st.length}매 · 히든 1매 (레어 ${rare})</span><b>성분</b><span>${esc(it)}</span><b>제조일</b><span>2026.12</span><b>유통기한</b><span>평생</span><b>보관법</b><span>힘든 날 꺼내 볼 것</span></div>
- <p class="ex">스티커 이름과 설명은 눌러서 고칠 수 있어요.</p>
+ const manual=`<div class="manual" id="cap-gd"><div class="mh"><b>스티커 설명서</b><small>HOW TO USE · ${esc(name)}의 2026 스티커팩</small></div><ol>${entries}</ol>
+ <div class="mf"><div class="mi"><b>제품명</b><span>${esc(name)}의 2026 스티커</span><b>에디션</b><span>${esc(R.type.mod)} ${esc(R.type.noun)}</span><b>구성</b><span>키워드 스티커 ${st.length}매 · 히든 1매 (레어 ${rare})</span><b>성분</b><span>${esc(it)}</span><b>제조일</b><span>2026.12</span><b>유통기한</b><span>평생</span></div>
+ <p class="mw">⚠ 사용상 주의: 힘든 날 꺼내 보면 효과가 더 좋아요. 다 붙여도 줄어들지 않아요.</p></div></div>`;
+ const sheet=`<div class="pkg pk2 ${open?'':'sealed'}" id="cap-pkg">${head}<div class="sheet2">${GRID}<div class="ovs">${ovs}</div></div>${open?'':`<div class="seal"><button class="btn pink" id="openPack">개봉하기</button></div>`}</div>`;
+ return sheet+(open?`<div class="sh2 gdh"><p class="lead" style="margin:0">스티커 하나하나에 담긴 이야기예요.</p><button class="btn ghost dl" data-dl="gd">설명서 저장</button></div>${manual}
+ <p class="ex">스티커 이름, 이야기, 붙이는 때는 눌러서 고칠 수 있어요.</p>
  <details class="parts"><summary>스티커 부품 전체 보기 (동물 8 · 표정 8×${Object.keys(FACE).length} · 소품 ${Object.keys(PR).length} · 배경 ${Object.keys(BG).length})</summary>
  <h4>동물 (주제별)</h4><div class="pg">${TOP.map(k=>`<figure>${chr(k,'smile','none')}<figcaption>${ANI[k].n} · ${k}</figcaption></figure>`).join('')}</div>
  <h4>동물별 표정</h4>${TOP.map(t=>`<div class="pr"><span>${ANI[t].n}</span><div class="pg">${Object.entries(FACE).map(([k,v])=>`<figure>${chr(t,k,'none')}<figcaption>${v[0]}</figcaption></figure>`).join('')}</div></div>`).join('')}
@@ -702,16 +739,16 @@ function renderRes(){
 /* 이미지 저장 */
 let h2c=null;
 const loadH2C=()=>h2c||(h2c=new Promise((ok,no)=>{if(window.html2canvas)return ok();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=()=>ok();sc.onerror=()=>{h2c=null;no()};document.head.appendChild(sc)}));
-const NAMES={rcp:'영수증',man:'만다라트',pkg:'스티커팩'};
+const NAMES={rcp:'영수증',man:'만다라트',pkg:'스티커팩',gd:'스티커설명서'};
 async function snap(k,btn){
  const t=btn.textContent;btn.textContent='만드는 중…';btn.disabled=true;
  try{
-  if(k==='pkg'&&!open){open=true;save();renderRes();btn=document.querySelector('[data-dl=pkg]');btn.textContent='만드는 중…';btn.disabled=true}
+  if((k==='pkg'||k==='gd')&&!open){open=true;save();renderRes();btn=document.querySelector('[data-dl='+k+']')||btn;btn.textContent='만드는 중…';btn.disabled=true}
   if(document.activeElement)document.activeElement.blur();
   await loadH2C();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   document.body.classList.add('capturing');
   const el=$('cap-'+k);
-  const cv=await html2canvas(el,{onclone:doc=>{const W=doc.defaultView;doc.querySelectorAll('#cap-'+k+' svg').forEach(sv=>{const cs=W.getComputedStyle(sv),w=parseFloat(cs.width)||sv.clientWidth,h=parseFloat(cs.height)||sv.clientHeight;if(!w||!h)return;let x=new XMLSerializer().serializeToString(sv);if(!/xmlns=/.test(x.slice(0,200)))x=x.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');x=x.replace(/^<svg([^>]*?) width="[^"]*"/,'<svg$1').replace(/^<svg([^>]*?) height="[^"]*"/,'<svg$1').replace(/^<svg/,`<svg width="${w*2}" height="${h*2}"`);if(sv.closest('.cut,.bub'))x=x.replace(/^<svg([^>]*)>/,'<svg$1><defs><filter id="wo" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#wo)">').replace(/<\/svg>$/,'</g></svg>');const im=doc.createElement('img');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);im.className=sv.getAttribute('class')||'';im.style.cssText=`display:block;width:${w}px;height:${h}px;margin:${cs.margin};position:${cs.position};top:${cs.top};left:${cs.left};right:${cs.right};bottom:${cs.bottom};transform:${cs.transform}`;sv.replaceWith(im)})},scale:2,backgroundColor:k==='rcp'?'#efeef4':'#ffffff',useCORS:true,logging:false,windowWidth:Math.max(document.documentElement.clientWidth,el.scrollWidth+40)});
+  const cv=await html2canvas(el,{onclone:doc=>{const W=doc.defaultView;doc.querySelectorAll('#cap-'+k+' svg').forEach(sv=>{const cs=W.getComputedStyle(sv),w=parseFloat(cs.width)||sv.clientWidth,h=parseFloat(cs.height)||sv.clientHeight;if(!w||!h)return;let x=new XMLSerializer().serializeToString(sv);if(!/xmlns=/.test(x.slice(0,200)))x=x.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');x=x.replace(/^<svg([^>]*?) width="[^"]*"/,'<svg$1').replace(/^<svg([^>]*?) height="[^"]*"/,'<svg$1').replace(/^<svg/,`<svg width="${w*2}" height="${h*2}"`);if(sv.closest('.cut,.bub'))x=x.replace(/^<svg([^>]*)>/,'<svg$1><defs><filter id="wo" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#wo)">').replace(/<\/svg>$/,'</g></svg>');const im=doc.createElement('img');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);im.className=sv.getAttribute('class')||'';im.style.cssText=`display:block;width:${w}px;height:${h}px;margin:${cs.margin};position:${cs.position};top:${cs.top};left:${cs.left};right:${cs.right};bottom:${cs.bottom};transform:${cs.transform}`;sv.replaceWith(im)})},scale:2,backgroundColor:k==='rcp'?'#efeef4':k==='gd'?'#fffdf6':'#ffffff',useCORS:true,logging:false,windowWidth:Math.max(document.documentElement.clientWidth,el.scrollWidth+40)});
   document.body.classList.remove('capturing');
   const url=cv.toDataURL('image/png');const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
   const fname=`2026-${NAMES[k]}-${String(R.receipt.name||'나').replace(/[^0-9A-Za-z가-힣 _-]/g,'')}.png`;
