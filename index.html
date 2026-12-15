@@ -6,7 +6,7 @@
 <title>2026 연말회고록</title>
 <meta name="claude:search" content="한 해를 돌아보는 질문에 답하면 AI가 주관식 답을 분석해 결과를 만들어 주는 연말회고 페이지예요. 결과는 올해의 나 유형, 잘한 것·아쉬운 것·버릴 습관·구매 추천이 담긴 영수증, 분석 인사이트, 내년 만다라트 표, 키워드 스티커팩으로 나와요. 결과는 글자를 눌러 직접 고칠 수 있어요. 연말정산, 1년 회고, 만다라트, 스티커 모음집 느낌이에요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu&family=Gowun+Dodum&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12131c);--ink:light-dark(#1d1b26,#f1f1f6);--mute:light-dark(#6b6878,#a5a3b4);--line:light-dark(#e6e4ee,#2b2c3a);--card:light-dark(#f6f5fb,#1b1c28);--band:light-dark(#2b3fe0,#1d2aa8);--pink:#ff4f9a;--yel:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -230,6 +230,26 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .pkg.sealed .sh{filter:blur(5px) saturate(.8);pointer-events:none}
 .seal{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(120deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 60%)}
 @media(max-width:480px){.sh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pk2{border-radius:4px;background:#fff;max-width:600px}
+.ph2{background:#1e7a3c;color:#fff;padding:14px 20px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ph2 b{font:700 clamp(26px,6.4vw,40px)/1 "Gaegu","Jua",sans-serif;letter-spacing:.06em}
+.ph2 small{font:700 15px "Gaegu",sans-serif;opacity:.85}
+.sheet2{position:relative;background:#fff;padding:16px 16px 34px;overflow:hidden}
+.gridbg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ovs{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3%}
+.ov{position:relative;transform:rotate(var(--r));margin-bottom:-5%}
+.ov:nth-child(even){transform:translateY(9%) rotate(var(--r))}
+.ov .blob{width:100%;display:block}
+.ov .oc{position:absolute;left:4%;right:4%;top:4%;bottom:4%}
+.ov .oc svg{width:100%;height:100%;display:block}
+.pkg.sealed .sheet2{filter:blur(5px) saturate(.8);pointer-events:none}
+.tags{list-style:none;margin:16px auto 0;padding:0;max-width:600px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:6px 14px}
+.tags li{display:grid;grid-template-columns:1.6em auto minmax(0,1fr);align-items:baseline;gap:2px 6px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.tags li>b{font:16px Jua;color:#1e7a3c}
+.tags .tl{font:17px Jua}
+.tags em{font:12px Jua;font-style:normal;background:var(--yel);color:#1d1b26;border-radius:999px;padding:1px 7px;justify-self:start}
+.tags li>span{grid-column:2/-1;color:var(--mute);font-size:14px}
+.tags .hid button{min-height:32px;border-radius:999px;border:0;background:#1d1b26;color:#fff;padding:0 10px;font-size:12px;margin-left:6px}
 .parts{margin-top:18px;background:var(--card);border-radius:18px;padding:12px 16px}
 .parts summary{cursor:pointer;font-weight:700;min-height:32px}
 .parts h4{font:18px Jua;margin:14px 0 8px}
@@ -642,24 +662,20 @@ const DECO=[`<path d="M12 0q2 10 12 12-10 2-12 12-2-10-12-12 10-2 12-12z" fill="
 `<path d="M12 2l2 7 7 1-6 3 2 7-5-5-5 5 2-7-6-3 7-1z" fill="#9ad0ff" stroke="${K}" stroke-width="1.8"/>`];
 const deco=(i,pos)=>`<svg class="dc ${pos}" viewBox="-1 -1 26 26" aria-hidden="true">${DECO[i%DECO.length]}</svg>`;
 const pastel=t=>tint(COL[t]||'#b8b5c6',.32);
+const OPAL=['#f9b8b0','#fbe58f','#dcefa0','#fbd2b0','#a9ecec','#a9cdf5','#f5a8e0','#bdf0cf','#e6d8c6','#d6e8c0'];
+const GRID=(()=>{let d='';const r=(n)=>((Math.sin(n*12.9898)*43758.5453)%1+1)%1;for(let x=0;x<=600;x+=30){const j=(r(x)-.5)*3,k=(r(x+7)-.5)*3;d+=`M${x+j} 0Q${x+k} 450 ${x-j} 900`}for(let y=0;y<=900;y+=30){const j=(r(y+3)-.5)*3,k=(r(y+11)-.5)*3;d+=`M0 ${y+j}Q300 ${y+k} 600 ${y-j}`}return `<svg class="gridbg" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" stroke="#2b2b2b" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/></svg>`})();
+const blob=(i,c)=>`<svg class="blob" viewBox="0 0 100 104" aria-hidden="true"><defs><filter id="rf${i}" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${i+3}" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="${i+1}" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 1.35" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs><ellipse cx="50" cy="52" rx="46" ry="49" fill="${c}" filter="url(#rf${i})"/></svg>`;
 function pack(){
  const top=rank(R.topics)[0],name=R.receipt.name;
- const head=`<div class="ph" style="background:${pastel(top)}"><span class="hole"></span><div class="pt"><b>${esc(name)}의 2026 스티커</b><small>나를 만든 키워드 스티커 · 1 sheet</small></div><div class="pm"><span class="mini-bub">2026</span>${chr(top,'wink','none')}</div></div>`;
- const POS=['tr','bl','tl','br'];
- const items=R.stickers.map((x,i)=>{const bk=x.grade==='rep'?'burst':BK[i%BK.length];return `<div class="sk ${x.grade==='rep'?'big':''}" style="--r:${[-5,4,-3,6,-4,3,5,-6,2,-2,4,-3][i%12]}deg">
-  <div class="bub"><svg viewBox="0 0 120 82" aria-hidden="true" fill="${pastel(x.topic)}" stroke="#1d1b26" stroke-width="2.5"><g transform="translate(6 4) scale(.9)">${BUB[bk]}</g></svg>${ed(`stickers.${i}.label`,'bt')}</div>
-  <div class="cut">${chr(x.topic,x.face,x.prop,x.bg)}</div>
-  ${ed(`stickers.${i}.desc`,'scr')}
-  ${deco(i,POS[i%4])}${i%3===0?deco(i+2,POS[(i+2)%4]):''}</div>`});
- const extra=[`<div class="sk fb" style="--r:-4deg"><div class="bub solo"><svg viewBox="0 0 120 82" aria-hidden="true" fill="${pastel(rank(R.topics)[1]||top)}" stroke="#1d1b26" stroke-width="2.5"><g transform="translate(6 4) scale(.9)">${BUB.cloud}</g></svg><span class="bt">2026<br>수고했어</span></div>${deco(1,'br')}</div>`,
- `<div class="sk fb" style="--r:5deg"><div class="bub solo"><svg viewBox="0 0 120 82" aria-hidden="true" fill="${pastel(top)}" stroke="#1d1b26" stroke-width="2.5"><g transform="translate(6 4) scale(.9)">${BUB.round}</g></svg><span class="bt">${esc(R.type.mod)}<br>${esc(R.type.noun)}</span></div>${deco(0,'tl')}</div>`,
- `<div class="sk hd" style="--r:3deg"><div class="bub solo"><svg viewBox="0 0 120 82" aria-hidden="true" fill="${peek?pastel(top):'#e9e8ef'}" stroke="#1d1b26" stroke-width="2.5"><g transform="translate(6 4) scale(.9)">${BUB.heart}</g></svg>${peek?ed('hidden','bt'):'<span class="bt">????</span>'}</div><span class="scr">${peek?'2027의 한 단어':'2027.01.01 개봉'}</span><button id="peek">${peek?'다시 봉인':'미리 열어보기'}</button>${deco(4,'tr')}</div>`];
- const all=[];items.forEach((h,i)=>{all.push(h);if(i===2)all.push(extra[0]);if(i===6)all.push(extra[1])});all.push(extra[2]);
+ const st=R.stickers.slice(0,10);
+ const head=`<div class="ph2"><b>MYLIFE STICKERPACK!</b><small>${esc(name)} · 2026</small></div>`;
+ const ovs=st.map((x,i)=>`<div class="ov" style="--r:${[-3,2,-2,3,-1,2,-3,1,2,-2][i%10]}deg">${blob(i,OPAL[i%10])}<div class="oc">${chr(x.topic,x.face,x.prop,null)}</div></div>`).join('');
+ const list=st.map((x,i)=>`<li><b>${i+1}</b>${ed(`stickers.${i}.label`,'tl')}${x.grade==='rep'?'<em>대표</em>':x.grade==='rare'?'<em>레어</em>':''}<span>${ed(`stickers.${i}.desc`,'td')}</span></li>`).join('')+`<li class="hid"><b>?</b>${peek?ed('hidden','tl'):'<span class="tl">????</span>'}<em>히든</em><span>${peek?'2027의 한 단어':'2027.01.01 개봉'} <button id="peek">${peek?'다시 봉인':'미리 열어보기'}</button></span></li>`;
  const it=rank(R.topics).filter(k=>R.topics[k]>0).map(k=>`${k} ${R.topics[k]}%`).join(' · ');
- const rare=R.stickers.filter(x=>x.grade==='rare').length;
- const sheet=`<div class="pkg ${open?'':'sealed'}" id="cap-pkg">${head}<div class="sh">${all.join('')}</div>${open?'':`<div class="seal"><button class="btn pink" id="openPack">개봉하기</button></div>`}</div>`;
- return sheet+(open?`<div class="label"><b>제품명</b><span>${esc(name)}의 2026 스티커</span><b>부제</b><span>${esc(R.type.mod)} ${esc(R.type.noun)} 에디션</span><b>구성</b><span>키워드 스티커 ${R.stickers.length}매 · 말풍선 2매 · 히든 1매 (레어 ${rare})</span><b>성분</b><span>${esc(it)}</span><b>제조일</b><span>2026.12</span><b>유통기한</b><span>평생</span><b>보관법</b><span>힘든 날 꺼내 볼 것</span></div>
- <p class="ex">캐릭터는 예시 디자인이에요. 말풍선과 작은 글씨를 눌러서 고칠 수 있어요.</p>
+ const rare=st.filter(x=>x.grade==='rare').length;
+ const sheet=`<div class="pkg pk2 ${open?'':'sealed'}" id="cap-pkg">${head}<div class="sheet2">${GRID}<div class="ovs">${ovs}</div></div>${open?'':`<div class="seal"><button class="btn pink" id="openPack">개봉하기</button></div>`}</div>`+(open?`<ol class="tags">${list}</ol>`:'');
+ return sheet+(open?`<div class="label"><b>제품명</b><span>${esc(name)}의 2026 스티커</span><b>부제</b><span>${esc(R.type.mod)} ${esc(R.type.noun)} 에디션</span><b>구성</b><span>키워드 스티커 ${st.length}매 · 히든 1매 (레어 ${rare})</span><b>성분</b><span>${esc(it)}</span><b>제조일</b><span>2026.12</span><b>유통기한</b><span>평생</span><b>보관법</b><span>힘든 날 꺼내 볼 것</span></div>
+ <p class="ex">스티커 이름과 설명은 눌러서 고칠 수 있어요.</p>
  <details class="parts"><summary>스티커 부품 전체 보기 (동물 8 · 표정 8×${Object.keys(FACE).length} · 소품 ${Object.keys(PR).length} · 배경 ${Object.keys(BG).length})</summary>
  <h4>동물 (주제별)</h4><div class="pg">${TOP.map(k=>`<figure>${chr(k,'smile','none')}<figcaption>${ANI[k].n} · ${k}</figcaption></figure>`).join('')}</div>
  <h4>동물별 표정</h4>${TOP.map(t=>`<div class="pr"><span>${ANI[t].n}</span><div class="pg">${Object.entries(FACE).map(([k,v])=>`<figure>${chr(t,k,'none')}<figcaption>${v[0]}</figcaption></figure>`).join('')}</div></div>`).join('')}
