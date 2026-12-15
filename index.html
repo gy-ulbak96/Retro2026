@@ -179,7 +179,7 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .mhead .f{background:var(--card);border-radius:12px;padding:8px 12px}
 .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:660px;background:#fff;padding:10px;border-radius:14px}
 .mb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#e2e0ea;padding:3px;border-radius:12px}
-.mc{background:#fff;color:#1d1b26;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;padding:4px;border-radius:7px;overflow-wrap:anywhere;overflow:hidden}
+.mc{font-family:"Dancing Peoples Web",Jua,sans-serif;font-size:12.5px;background:#fff;color:#1d1b26;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;padding:4px;border-radius:7px;overflow-wrap:anywhere;overflow:hidden}
 .mc.goal{font-family:"Dancing Peoples Web",Jua;font-size:14px;color:#1d1b26}
 .mc.core{font-family:"Dancing Peoples Web",Jua;font-size:14px;background:#1d1b26;color:#fff}
 .mc.rec{outline:2px dashed #1d1b26;outline-offset:-5px}
@@ -257,29 +257,40 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .tags li>.ds{flex-basis:100%;padding-left:calc(1.4em + 8px);color:var(--mute);font-size:14px}
 .tags .hid button{min-height:32px;border-radius:999px;border:0;background:#1d1b26;color:#fff;padding:0 10px;font-size:12px;margin-left:6px}
 .gdh{max-width:600px;margin:28px auto 10px}
-.manual{max-width:600px;margin:0 auto;background:#fffdf6;color:#2b2b2b;border:2px solid #2b2b2b;border-radius:6px;padding:0 0 18px;font-family:"A2Z","Gowun Dodum",sans-serif}
-.manual .mh{background:#1e7a3c;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
-.manual .mh b{font:24px "Dancing Peoples Web",Jua,sans-serif}
-.manual .mh small{font-size:12px;opacity:.85;letter-spacing:.04em}
-.manual ol{list-style:none;margin:0;padding:6px 16px}
-.manual li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1.5px dashed #c9c4b5}
-.manual .mt{position:relative;display:block;width:64px;height:66px}
-.manual .mt .blob{width:100%;height:100%;display:block}
-.manual .mt .oc{position:absolute;inset:4%}
-.manual .mt .oc svg{width:100%;height:100%;display:block}
-.manual .mt.q{display:grid;place-items:center;font:28px "Dancing Peoples Web",Jua;background:#ecebf2;border-radius:50%}
-.manual p{margin:0}
-.manual .mn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
-.manual .mn>b{font:13px "NeoDunggeunmo",monospace;color:#1e7a3c}
-.manual .tl{font:18px "Dancing Peoples Web",Jua,sans-serif}
-.manual em{white-space:nowrap;font:12px "Dancing Peoples Web",Jua;font-style:normal;background:var(--yel);border-radius:999px;padding:1px 8px}
-.manual .ms{font-size:14px;line-height:1.5;margin-top:3px}
-.manual .mu{font-size:13px;color:#6b6656;margin-top:3px}
-.manual .mu button{min-height:34px;border-radius:999px;border:0;background:#1d1b26;color:#fff;padding:0 12px;font-size:12px}
-.manual .mf{margin:14px 16px 0;padding-top:12px;border-top:2px solid #2b2b2b}
-.manual .mi{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 10px;font-size:13px}
-.manual .mi b{color:#6b6656;font-weight:400}
-.manual .mw{margin-top:10px;font-size:12.5px;color:#6b6656}
+.manual{max-width:600px;margin:0 auto;background:#fbf8ee;color:#2b2b2b;border:2px solid #2b2b2b;padding:0 18px 16px;font-family:"A2Z","Gowun Dodum",sans-serif;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:6px 6px}
+.manual .cut{text-align:center;font:11px "NeoDunggeunmo",monospace;color:#8a8577;padding:8px 0 6px;white-space:nowrap;overflow:hidden}
+.manual .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-top:4px double #2b2b2b;border-bottom:4px double #2b2b2b;padding:10px 0 8px}
+.manual .mh small{display:block;font:12px "NeoDunggeunmo",monospace;letter-spacing:.12em}
+.manual .mh b{font:clamp(22px,5vw,28px)/1.1 "Dancing Peoples Web",Jua,sans-serif}
+.manual .model{font:11px/1.3 "NeoDunggeunmo",monospace;text-align:right;border:1.5px solid #2b2b2b;padding:4px 6px}
+.manual h5{display:flex;align-items:center;gap:8px;font:16px "Dancing Peoples Web",Jua,sans-serif;margin:16px 0 8px}
+.manual h5 span{display:grid;place-items:center;width:22px;height:22px;background:#1e7a3c;color:#fff;border-radius:50%;font:12px "NeoDunggeunmo",monospace}
+.parts2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
+.parts2 li{position:relative;border:1.5px solid #2b2b2b;background:#fff;padding:8px 8px 9px;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-areas:"t l" "t u" "s s";column-gap:8px;align-items:center}
+.parts2 .mt{grid-area:t;position:relative;display:block;width:52px;height:54px}
+.parts2 .mt .blob{width:100%;height:100%;display:block}
+.parts2 .mt .oc{position:absolute;inset:4%}
+.parts2 .mt .oc svg{width:100%;height:100%;display:block}
+.parts2 .mt.q{display:grid;place-items:center;font:24px "Dancing Peoples Web",Jua;background:#ecebf2;border-radius:50%}
+.parts2 .pn{position:absolute;top:-9px;left:-7px;font:15px "NeoDunggeunmo",monospace;background:#fbf8ee;padding:0 2px}
+.parts2 .pl{grid-area:l}.parts2 .tl{font:16px/1.15 "Dancing Peoples Web",Jua,sans-serif}
+.parts2 em{position:absolute;top:-9px;right:6px;white-space:nowrap;font:11px "Dancing Peoples Web",Jua;font-style:normal;background:var(--yel);border:1.5px solid #2b2b2b;border-radius:999px;padding:0 7px}
+.parts2 .pu{grid-area:u;font-size:12px;color:#1e7a3c}
+.parts2 .ps{grid-area:s;font-size:11.5px;line-height:1.4;color:#6b6656;margin-top:6px;border-top:1px dotted #c9c4b5;padding-top:5px}
+.parts2 .ps button{min-height:32px;border-radius:999px;border:0;background:#1d1b26;color:#fff;padding:0 12px;font-size:12px}
+.steps3{display:flex;align-items:center;justify-content:space-between;gap:4px;border:1.5px solid #2b2b2b;background:#fff;padding:10px 8px}
+.steps3>div{flex:1;display:grid;justify-items:center;gap:2px;text-align:center}
+.steps3 svg{width:44px;height:40px}
+.steps3 b{font:13px "NeoDunggeunmo",monospace}.steps3 span{font:13px "Dancing Peoples Web",Jua}
+.steps3 i{font-style:normal;color:#8a8577;font-size:12px}
+.spec{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+.spec th,.spec td{border:1.5px solid #2b2b2b;padding:5px 8px;text-align:left;vertical-align:top}
+.spec th{width:8.5em;background:#eef3e6;font-weight:700;white-space:nowrap}
+.warn{margin-top:12px;border:1.5px dashed #c2405f;background:#fff4f6;padding:8px 12px;font-size:12.5px}
+.warn b{color:#c2405f;font:14px "Dancing Peoples Web",Jua}.warn ul{margin:4px 0 0;padding-left:1.2em}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font:11px "NeoDunggeunmo",monospace;color:#6b6656}
+.mfoot .bcd{height:30px;width:120px}
+@media(max-width:520px){.manual{padding:0 12px 14px}.parts2{grid-template-columns:repeat(2,minmax(0,1fr))}.parts2 li{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "l" "u" "s";justify-items:center;text-align:center;padding-top:10px}.parts2 .mt{width:64px;height:66px}.parts2 .ps{text-align:left}.steps3 span{font-size:12px}}
 .capturing .manual button{visibility:hidden}
 .parts{margin-top:18px;background:var(--card);border-radius:18px;padding:12px 16px}
 .parts summary{cursor:pointer;font-weight:700;min-height:32px}
@@ -709,13 +720,23 @@ function pack(){
  const useOf=x=>x.use||USE[x.desc]||(String(x.desc||'').includes('잘 쓴')?'소비가 고민될 때':String(x.desc||'').includes('목표')?'포기하고 싶을 때':'생각날 때 언제든');
  st.forEach(x=>{if(x.use==null)x.use=useOf(x);if(x.story==null)x.story=x.desc||''});
  const mini=(x,i)=>`<span class="mt">${blob(100+i,OPAL[i%10])}<span class="oc">${chr(x.topic,x.face,x.prop,null)}</span></span>`;
- const entries=st.map((x,i)=>`<li>${mini(x,i)}<div><p class="mn"><b>No.${i+1}</b>${ed(`stickers.${i}.label`,'tl')}${x.grade==='rep'?'<em>대표</em>':x.grade==='rare'?'<em>레어</em>':''}</p><p class="ms">${ed(`stickers.${i}.story`)}</p><p class="mu">☞ 이럴 때 붙이세요: ${ed(`stickers.${i}.use`)}</p></div></li>`).join('')
-  +`<li class="hid"><span class="mt q">?</span><div><p class="mn"><b>No.?</b>${peek?ed('hidden','tl'):'<span class="tl">????</span>'}<em>히든</em></p><p class="ms">${peek?'내년의 나에게 보내는 한 단어예요.':'2027년 1월 1일에 열어 보세요.'}</p><p class="mu"><button id="peek">${peek?'다시 봉인':'미리 열어보기'}</button></p></div></li>`;
+ const NUM='①②③④⑤⑥⑦⑧⑨⑩';
+ const parts=st.map((x,i)=>`<li>${mini(x,i)}<span class="pn">${NUM[i]}</span><span class="pl">${ed(`stickers.${i}.label`,'tl')}</span>${x.grade==='rep'?'<em>대표</em>':x.grade==='rare'?'<em>레어</em>':''}<span class="pu">☞ ${ed(`stickers.${i}.use`)}</span><span class="ps">${ed(`stickers.${i}.story`)}</span></li>`).join('')
+  +`<li class="hid"><span class="mt q">?</span><span class="pn">?</span><span class="pl">${peek?ed('hidden','tl'):'<span class="tl">????</span>'}</span><em>히든</em><span class="pu">☞ 2027.01.01 개봉</span><span class="ps"><button id="peek">${peek?'다시 봉인':'미리 열어보기'}</button></span></li>`;
  const it=rank(R.topics).filter(k=>R.topics[k]>0).map(k=>`${k} ${R.topics[k]}%`).join(' · ');
  const rare=st.filter(x=>x.grade==='rare').length;
- const manual=`<div class="manual" id="cap-gd"><div class="mh"><b>스티커 설명서</b><small>HOW TO USE · ${esc(name)}의 2026 스티커팩</small></div><ol>${entries}</ol>
- <div class="mf"><div class="mi"><b>제품명</b><span>${esc(name)}의 2026 스티커</span><b>에디션</b><span>${esc(R.type.mod)} ${esc(R.type.noun)}</span><b>구성</b><span>키워드 스티커 ${st.length}매 · 히든 1매 (레어 ${rare})</span><b>성분</b><span>${esc(it)}</span><b>제조일</b><span>2026.12</span><b>유통기한</b><span>평생</span></div>
- <p class="mw">⚠ 사용상 주의: 힘든 날 꺼내 보면 효과가 더 좋아요. 다 붙여도 줄어들지 않아요.</p></div></div>`;
+ const STEP=[['떼어낸다','<path d="M10 34V14h22v20z" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><path d="M32 14l-8 8h8" fill="#f9b8b0" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 8l4-4" stroke="#2b2b2b" stroke-width="2.5" stroke-linecap="round"/>'],
+  ['붙인다','<rect x="6" y="10" width="32" height="26" rx="3" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><circle cx="22" cy="23" r="7" fill="#fbe58f" stroke="#2b2b2b" stroke-width="2.5"/><path d="M34 4v6M40 7h-6" stroke="#2b2b2b" stroke-width="2.5" stroke-linecap="round"/>'],
+  ['힘들 때 꺼내 본다','<path d="M22 36S6 27 6 17a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 10-16 19-16 19z" fill="#f5a8e0" stroke="#2b2b2b" stroke-width="2.5"/>']];
+ const bars=(()=>{let h='',x=0,seed=[...String(name)].reduce((a,c)=>a+c.charCodeAt(0),7);for(let i=0;i<38;i++){seed=(seed*9301+49297)%233280;const w=1+seed%3;if(i%2===0)h+=`<rect x="${x}" width="${w}" height="30" fill="#2b2b2b"/>`;x+=w+1}return `<svg viewBox="0 0 ${x} 30" class="bcd" aria-hidden="true">${h}</svg>`})();
+ const manual=`<div class="manual" id="cap-gd">
+ <div class="cut">✂ - - - - - - - - - - 여기를 잘라 보관하세요 - - - - - - - - - -</div>
+ <div class="mh"><div><small>STICKER MANUAL</small><b>스티커 사용 설명서</b></div><span class="model">MODEL<br>${esc(String(name).toUpperCase())}-2026</span></div>
+ <h5><span>1</span>구성품</h5><ol class="parts2">${parts}</ol>
+ <h5><span>2</span>사용 방법</h5><div class="steps3">${STEP.map((x,i)=>`<div><svg viewBox="0 0 44 40" aria-hidden="true">${x[1]}</svg><b>${'①②③'[i]}</b><span>${x[0]}</span></div>`).join('<i>▶</i>')}</div>
+ <h5><span>3</span>제품 사양</h5><table class="spec"><tr><th>제품명</th><td>${esc(name)}의 2026 스티커</td></tr><tr><th>에디션</th><td>${esc(R.type.mod)} ${esc(R.type.noun)}</td></tr><tr><th>구성</th><td>키워드 스티커 ${st.length}매 · 히든 1매 (레어 ${rare})</td></tr><tr><th>성분</th><td>${esc(it)}</td></tr><tr><th>제조일 / 유통기한</th><td>2026.12 / 평생</td></tr></table>
+ <div class="warn"><b>⚠ 주의사항</b><ul><li>힘든 날 꺼내 보면 효과가 더 좋습니다.</li><li>다 붙여도 줄어들지 않습니다.</li><li>남과 비교하지 마십시오. 세상에 하나뿐인 팩입니다.</li></ul></div>
+ <div class="mfoot">${bars}<span>MADE IN 2026 · KEEP FOREVER</span></div></div>`;
  const sheet=`<div class="pkg pk2 ${open?'':'sealed'}" id="cap-pkg">${head}<div class="sheet2">${GRID}<div class="ovs">${ovs}</div></div>${open?'':`<div class="seal"><button class="btn pink" id="openPack">개봉하기</button></div>`}</div>`;
  return sheet+(open?`<div class="sh2 gdh"><p class="lead" style="margin:0">스티커 하나하나에 담긴 이야기예요.</p><button class="btn ghost dl" data-dl="gd">설명서 저장</button></div>${manual}
  <p class="ex">스티커 이름, 이야기, 붙이는 때는 눌러서 고칠 수 있어요.</p>
