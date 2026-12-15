@@ -621,7 +621,7 @@ function local(){
  const G=goals.slice(0,8).map((x,i)=>{const a=(x.less?LESS:ACT[x.topic]||ACT.도전).slice();if(x.first)a[0]=short(x.first,10);if(i===0&&A.q36)a[0]=short(A.q36,10);return{title:x.title,topic:x.topic,rec:!!x.rec,actions:a}});
  /* stickers */
  const REP={건강:'움직이는 나',일:'일하는 나',공부:'배우는 나',관계:'함께인 나',취미:'즐기는 나',휴식:'쉬어가는 나',돈:'모으는 나',도전:'도전하는 나'};
- const KP=[['아기|육아|출산|임신|태교','baby'],['결혼|웨딩|연애|커플|프로포즈|청첩','wedding'],['반려|댕댕|냥이|강아지|고양이','pet'],['게임|닌텐도|스위치|플스','game'],['운전|면허|자동차|드라이브','car'],['다이어트|식단|샐러드|건강식','salad'],['회식|술|맥주|와인|치킨|모임','beer'],['힘들|위로|버티|우산|비가','umbrella'],['커피|핸드드립|카페','coffee'],['러닝|달리|마라톤','runshoe'],['테니스','tennis'],['헬스|운동|pt|근력|필라테스|요가','dumbbell'],['책|독서|읽','book'],['공부|시험|자격증|영어|일본어|jlpt|토익','pencil'],['회사|업무|프로젝트|팀|이직|승진','laptop'],['여행|제주|비행|해외|바다|강릉|해변|부산','suitcase'],['라면|밥|반찬|음식|요리','ramen'],['편지|고마','letter'],['엄마|아빠|가족|친구|남편|아내|사람','heart'],['뜨개|털실','yarn'],['그림|드로잉','brush'],['사진','camera'],['영화|드라마|넷플릭스|극장|시리즈|애니','movie'],['음악|노래|공연','music'],['산책|퇴근|밤|잠','moon'],['쉼|휴식|명상','headphones'],['집|이사','house'],['저축|돈|투자|적금|주식|부동산','coin'],['선물','gift'],['화분|식물|정원','plant'],['폰|쇼츠|sns','phone'],['완주|대회|우승|수상|상장|1등|합격|메달','medal'],['꾸준|매일|습관|시간|아침|일찍|루틴','calendar'],['출근|직장|사원증','briefcase'],['도전|시작|처음','flag'],['꿈|목표|소원','star']];
+ const KP=KPG;
  const pp=t=>{t=String(t||'').toLowerCase();const m=KP.find(([k])=>k.split('|').some(w=>t.includes(w)));return m?m[1]:null};
  const st=[{label:REP[top],desc:'올해 가장 많이 나온 키워드',topic:top,grade:'rep',face:'proud',prop:DEFP[top],bg:'star'}];
  const FC={'가장 행복했던 순간':'moved','올해의 교훈':'determined','처음 도전':'wink','올해 가장 잘한 선택':'proud','나를 버티게 한 것':'sleepy'};const BGS=['circle','cloud','star','heart'];
@@ -632,6 +632,23 @@ function local(){
  insights:ins,mandala:{center:short(A.q35,18)||'2027의 나',goals:G},stickers:st.slice(0,12)};
 }
 
+const KPG=[['아기|육아|출산|임신|태교','baby'],['결혼|웨딩|연애|커플|프로포즈|청첩','wedding'],['반려|댕댕|냥이|강아지|고양이','pet'],['게임|닌텐도|스위치|플스','game'],['운전|면허|자동차|드라이브','car'],['다이어트|식단|샐러드|건강식','salad'],['회식|술|맥주|와인|치킨|모임','beer'],['힘들|위로|버티|우산|비가','umbrella'],['커피|핸드드립|카페','coffee'],['러닝|달리|마라톤','runshoe'],['테니스','tennis'],['헬스|운동|pt|근력|필라테스|요가','dumbbell'],['책|독서|읽','book'],['공부|시험|자격증|영어|일본어|jlpt|토익','pencil'],['회사|업무|프로젝트|팀|이직|승진','laptop'],['여행|제주|비행|해외|바다|강릉|해변|부산','suitcase'],['라면|밥|반찬|음식|요리','ramen'],['편지|고마','letter'],['엄마|아빠|가족|친구|남편|아내|사람','heart'],['뜨개|털실','yarn'],['그림|드로잉','brush'],['사진','camera'],['영화|드라마|넷플릭스|극장|시리즈|애니','movie'],['음악|노래|공연','music'],['산책|퇴근|밤|잠','moon'],['쉼|휴식|명상','headphones'],['집|이사','house'],['저축|돈|투자|적금|주식|부동산','coin'],['선물','gift'],['화분|식물|정원','plant'],['폰|쇼츠|sns','phone'],['완주|대회|우승|수상|상장|1등|합격|메달','medal'],['꾸준|매일|습관|시간|아침|일찍|루틴','calendar'],['출근|직장|사원증','briefcase'],['도전|시작|처음','flag'],['꿈|목표|소원','star']];
+const ppG=t=>{t=String(t||'').toLowerCase();const m=KPG.find(([k])=>k.split('|').some(w=>t.includes(w)));return m?m[1]:null};
+const TPOOL={건강:['runshoe','dumbbell','tennis','salad','medal'],일:['laptop','briefcase','calendar','pencil','phone'],공부:['book','pencil','headphones','laptop','letter'],관계:['heart','letter','gift','wedding','pet','baby'],취미:['yarn','brush','camera','game','music','movie'],휴식:['coffee','moon','plant','umbrella','beer','house','ramen'],돈:['coin','house','phone','calendar'],도전:['flag','medal','suitcase','car','star']};
+const FACEL=['smile','proud','wink','moved','determined','sleepy'];
+function diversify(list){
+ const st=list.slice(0,10),cnt={},usedP=new Set(),fByT={};
+ st.forEach((x,i)=>{let t=TOP.includes(x.topic)?x.topic:(cls(x.label+' '+(x.desc||''))[0]||TOP[0]);
+  if((cnt[t]||0)>=3&&x.grade!=='rep'){const txt=[x.label,x.desc,x.story,x.use].join(' ');const cand=cls(txt).filter(k=>(cnt[k]||0)<3);
+   t=cand[0]||TOP.filter(k=>(cnt[k]||0)<3).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0)||((R&&R.topics?R.topics[b]-R.topics[a]:0)))[0]||t}
+  x.topic=t;cnt[t]=(cnt[t]||0)+1;
+  let p=PR[x.prop]?x.prop:null;
+  if(!p||usedP.has(p)){const txt=[x.label,x.desc,x.story,x.use].join(' ');const q=ppG(txt);p=(q&&!usedP.has(q))?q:((TPOOL[t]||[]).find(z=>!usedP.has(z))||Object.keys(PR).find(z=>!usedP.has(z)))}
+  x.prop=p;usedP.add(p);
+  const fs=fByT[t]=fByT[t]||new Set();let f=FACE[x.face]?x.face:null;
+  if(!f||fs.has(f)){f=FACEL.slice(i%6).concat(FACEL).find(z=>!fs.has(z)&&FACE[z])||'smile'}
+  x.face=f;fs.add(f)});
+ return st.concat(list.slice(10))}
 /* finalize: fields taken straight from answers */
 function fin(r){
  const g=(A.q21||[]).filter(x=>x.t);
@@ -643,7 +660,7 @@ function fin(r){
  r.insights=(Array.isArray(r.insights)?r.insights:[]).map(x=>({...x,suggest:String(x.suggest||'').replace(/\s*\(?만다라트\s*[①-⑧0-9,\s]*\)?/g,'').trim()}));
  const m=r.mandala=r.mandala||{};m.goals=(m.goals||[]).slice(0,8);while(m.goals.length<8)m.goals.push({title:'',topic:'',actions:[]});m.goals.forEach(x=>{x.actions=(x.actions||[]).slice(0,8);while(x.actions.length<8)x.actions.push('')});
  m.word=m.word??(A.q37||'');m.first=m.first??(A.q36||'');m.center=m.center||A.q35||'';
- r.stickers=(r.stickers||[]).filter(s=>s&&s.label);r.hidden=r.hidden??(A.q37||'');
+ r.stickers=diversify((r.stickers||[]).filter(s=>s&&s.label));r.hidden=r.hidden??(A.q37||'');
  TOP.forEach(k=>{r.topics=r.topics||{};r.next=r.next||{};r.topics[k]=+r.topics[k]||0;r.next[k]=+r.next[k]||0});
  return r;
 }
@@ -662,9 +679,9 @@ function prompt(){
 "insights":[{"title":"핵심을 담은 제목","evidence":"답에서 찾은 구체적 근거 1~2문장 (숫자·표현 인용)","meaning":"해석 2문장, 이 사람에게 맞는 통찰","suggest":"내년에 해 볼 구체적인 제안 1문장"}] 5~7개. 관점: 관심 지도(올해 vs 내년 비중 변화), 시간의 진실(많이 쓴 시간 vs 잘 쓴 시간), 에너지원(행복·잘한 선택·버팀목의 공통점), 목표 패턴(달성률 높은/낮은 목표의 차이와 방식·이유), 도전 성향, 이어진 줄·끊긴 줄(올해 아쉬운 것이 내년 계획에 있는지), 빈칸(0% 주제). 근거가 약한 관점은 빼.
 "mandala":{"center":"내년 목표 한 문장을 18자 이내로","goals":[{"title":"10자 이내 세부목표","topic":"주제","rec":답에 없고 추천이면 true 아니면 false,"actions":["각 10자 이내 실천", 정확히 8개]}] 정확히 8개. 만다라트 규칙: ① 세부목표 8개는 주제 8개(건강, 일, 공부, 관계, 취미, 휴식, 돈, 도전)에 하나씩, 이 순서로. 같은 주제를 두 번 쓰지 마. ② 각 세부목표는 '주제별 내년 방향과 목표'를 먼저 따르고(늘리기·지키기·줄이기·새로 시작), 없으면 다른 답에서, 그래도 없으면 추천(rec true). ③ 세부목표끼리 내용이 겹치지 않게. ④ 실천 8개는 순서대로 '1월 첫 행동' 1개, '매주' 3개, '매달' 2개, '분기 또는 연말 마일스톤' 2개. ⑤ 64칸 전체에서 같은 행동이나 같은 표현(예: 주3회, 기록하기)을 반복하지 마. 비슷하면 다른 행동으로 바꿔.},
 "stickers":[{"label":"2~7자 키워드","desc":"14자 안팎 설명","topic":"주제","grade":"rep 또는 rare 또는 normal","face":"표정 id","prop":"소품 id","story":"이 스티커가 나온 이야기 한 문장, 답의 표현을 인용해 다정하게","use":"이럴 때 붙이세요 — 짧은 상황 하나 (15자 안팎)"}] 정확히 10개}
-만다라트 세부목표 순서: 영역별 목표 → 이어갈 것 → 새 도전 → 올해 못한 것(재도전) → 잘 쓴 시간 늘리기 → 버릴 습관(덜 하기) → 부족한 주제(추천). 1월 첫 걸음은 관련 목표의 actions 첫 칸에, '그 이유를 내년엔 어떻게' 답은 재도전 목표의 actions 첫 칸에 넣어. 실천은 구체적이고 측정 가능하게.
+만다라트는 위 만다라트 규칙(주제 8개에 하나씩)을 따라. 1월 첫 걸음은 관련 목표의 actions 첫 칸에, '그 이유를 내년엔 어떻게' 답은 관련 목표의 actions에 넣어. 실천은 구체적이고 측정 가능하게.
 스티커는 정확히 10개: rep 1개(답 전체에서 가장 많이 나온 키워드를 '○○하는 나'처럼), rare 2개(가장 행복했던 순간, 교훈), 나머지 normal 7개(처음 도전한 것 각각, 단골 장소, 잘한 선택, 버팀목, 잘 쓴 돈, 고마운 사람, 가장 많이 이룬 목표).
-스티커 캐릭터 부품은 키워드 내용과 감정에 가장 잘 어울리는 것을 아래 목록의 id로만 골라. 같은 소품이 겹치지 않게.
+스티커 캐릭터 부품은 키워드 내용과 감정에 가장 잘 어울리는 것을 아래 목록의 id로만 골라. 다양하게 보이도록 꼭 지켜: ① 같은 소품(prop)은 10개 중 한 번만. ② 같은 topic(= 같은 동물)은 최대 3개, 가능하면 5가지 이상의 topic을 섞어. ③ 같은 topic끼리는 표정(face)을 모두 다르게. ④ 표정 6가지를 고루 써.
 표정 face: ${Object.entries(FACE).map(([k,v])=>k+'('+v[0]+')').join(', ')}
 소품 prop: ${Object.entries(PR).map(([k,v])=>k+'('+v[0]+')').join(', ')}
 답변 JSON:
@@ -722,7 +739,7 @@ function receipt(){
  </div>`;
 }
 function imap(){
- const ks=TOP.filter(k=>R.topics[k]||R.next[k]);
+ const ks=TOP.filter(k=>R.topics[k]||R.next[k]).sort((x,y)=>(R.topics[y]-R.topics[x])||(R.next[y]-R.next[x]));
  return `<div class="imap"><h3>관심 지도: 올해와 내년</h3><div class="ih"><span></span><span>2026</span><span>2027 계획</span></div>${ks.map(k=>`<div class="ir"><span>${k}</span><span class="b"><b style="width:${R.topics[k]}%;background:${COL[k]}"></b><em>${R.topics[k]}%</em></span><span class="b"><b style="width:${R.next[k]}%;background:${COL[k]}"></b><em>${R.next[k]}%</em></span></div>`).join('')}</div>`;
 }
 const MSEED={v:11};const mr=()=>{MSEED.v=(MSEED.v*16807)%2147483647;return MSEED.v/2147483647};
