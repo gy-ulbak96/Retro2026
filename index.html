@@ -107,7 +107,7 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .pv img{max-width:100%;max-height:calc(100dvh - 230px);width:auto;height:auto;object-fit:contain;display:block;border-radius:10px;-webkit-touch-callout:default}
 .pv p{color:var(--mute);font-size:13.5px;margin:10px 0 0}
 .pv .pvx{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center}
-.pv .pvb{display:flex;gap:8px;margin-top:12px;width:100%;max-width:340px}.pv .pvb .btn{flex:1;min-height:48px}
+.pv .pvb{display:flex;gap:8px;margin-top:14px;width:100%;max-width:340px}.pv .pvb .btn{flex:1;min-height:48px}
 .pv .pvb a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;-webkit-tap-highlight-color:transparent}
 .capturing .pkg button,.capturing .seal{visibility:hidden}
 .pp{margin-top:20px;border:2px solid var(--ink);border-radius:18px;padding:18px}
@@ -225,7 +225,7 @@ section.ch{margin-top:28px}
 .mc{position:relative;width:86px;height:86px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 8px;color:#3d3833;font:400 11.5px/1.28 "A2Z","Gowun Dodum",sans-serif;overflow:hidden;overflow-wrap:anywhere}
 .mc>.cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mc>.mt{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;outline:none;white-space:pre-line;text-wrap:balance}
-.mc.core>.mt{padding:0 7px}
+.mc.core>.mt{padding:0 7px}.mc.core.long{font-size:11.5px;line-height:1.3}.mc.core.long>.mt{padding:0 4px}
 .mc{white-space:pre-line}
 .mc.goal{font-weight:700;font-size:12.5px;color:#2e2a26;padding:8px 10px}
 .mc.core{font-weight:700;font-size:13px;line-height:1.38;color:#2e2a26;padding:1px}
@@ -781,7 +781,7 @@ function mandala(){
  const pos=[0,1,2,3,5,6,7,8],m=R.mandala;let h='';MSEED.v=11;
  const gc=G=>tint(COL[G.topic]||'#b8b5c6',.42);
  for(let b=0;b<9;b++){let c='';for(let i=0;i<9;i++){let k,cl='mc',fill='';
-  if(b===4&&i===4){k='mandala.center';cl+=' core';fill=cfill(`cf${b}${i}`,'#ffa9bf')}
+  if(b===4&&i===4){k='mandala.center';cl+=' core'+(String(m.center||'').length>14?' long':'');fill=cfill(`cf${b}${i}`,'#ffa9bf')}
   else if(b===4||i===4){const g=pos.indexOf(b===4?i:b),G=m.goals[g];k=`mandala.goals.${g}.title`;cl+=' goal';fill=cfill(`cf${b}${i}`,gc(G),G.rec)}
   else{const g=pos.indexOf(b);k=`mandala.goals.${g}.actions.${pos.indexOf(i)}`}
   c+=fill?`<div class="${cl}">${fill}<div class="mt" contenteditable="true" spellcheck="false" data-k="${k}">${esc(getP(R,k))}</div></div>`:`<div class="${cl}" contenteditable="true" spellcheck="false" data-k="${k}">${esc(getP(R,k))}</div>`}
@@ -895,7 +895,7 @@ async function snap(k,btn){
   const cv=k==='man'?await drawMandala():await html2canvas(el,{onclone:doc=>{const W=doc.defaultView;doc.querySelectorAll('#cap-'+k+' svg').forEach(sv=>{const cs=W.getComputedStyle(sv),w=parseFloat(cs.width)||sv.clientWidth,h=parseFloat(cs.height)||sv.clientHeight;if(!w||!h)return;let x=new XMLSerializer().serializeToString(sv);if(!/xmlns=/.test(x.slice(0,200)))x=x.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');x=x.replace(/^<svg([^>]*?) width="[^"]*"/,'<svg$1').replace(/^<svg([^>]*?) height="[^"]*"/,'<svg$1').replace(/^<svg/,`<svg width="${w*2}" height="${h*2}"`);if(sv.closest('.cut,.bub'))x=x.replace(/^<svg([^>]*)>/,'<svg$1><defs><filter id="wo" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#wo)">').replace(/<\/svg>$/,'</g></svg>');const im=doc.createElement('img');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);im.className=sv.getAttribute('class')||'';im.style.cssText=`display:block;width:${w}px;height:${h}px;margin:${cs.margin};position:${cs.position};top:${cs.top};left:${cs.left};right:${cs.right};bottom:${cs.bottom};transform:${cs.transform}`;sv.replaceWith(im)})},scale:2,backgroundColor:k==='rcp'?'#efeef4':k==='gd'?'#fffdf6':'#ffffff',useCORS:true,logging:false,windowWidth:Math.max(document.documentElement.clientWidth,el.scrollWidth+40)});
   document.body.classList.remove('capturing');
   const url=cv.toDataURL('image/png');const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-  const fname=`2026-${NAMES[k]}-${String(R.receipt.name||'나').replace(/[^0-9A-Za-z가-힣 _-]/g,'')}.png`;
+  const nm=String(A.name||R.receipt.name||'').replace(/[^0-9A-Za-z가-힣 _-]/g,'').trim(),fname=`2026-${NAMES[k]}${nm&&nm!=='나'?'-'+nm:''}.png`;
   let saved=false;
   if(!EXT){try{const dl=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]);if(dl){await dl.save({filename:fname,data:blob});saved=true}}catch(e){}}
   else if(!matchMedia('(pointer:coarse)').matches){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();saved=true}
@@ -909,8 +909,8 @@ function preview(url,blob,fname){const old=$('pv');if(old)old.remove();
  const canShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
  const href=blob?URL.createObjectURL(blob):url;
  const d=document.createElement('div');d.id='pv';d.className='pv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<div><button class="pvx" id="pvClose" aria-label="닫기">×</button><img alt="저장할 이미지"><p><b>다운로드</b>를 누르면 <b class="fn"></b> 파일로 저장돼요.${canShare?' 사진첩에 바로 넣으려면 <b>공유</b>에서 이미지 저장을 눌러요.':''}</p><div class="pvb"><a class="btn pink" id="pvDl">다운로드</a>${canShare?'<button class="btn ghost" id="pvShare">공유</button>':''}<button class="btn ghost" id="pvClose2">닫기</button></div></div>`;
- d.querySelector('img').src=url;d.querySelector('.fn').textContent=fname||'';const a=d.querySelector('#pvDl');a.href=href;a.download=fname||'2026.png';
+ d.innerHTML=`<div><button class="pvx" id="pvClose" aria-label="닫기">×</button><img alt="저장할 이미지"><div class="pvb"><a class="btn pink" id="pvDl">다운로드</a>${canShare?'<button class="btn ghost" id="pvShare">공유</button>':''}<button class="btn ghost" id="pvClose2">닫기</button></div></div>`;
+ d.querySelector('img').src=url;const a=d.querySelector('#pvDl');a.href=href;a.download=fname||'2026.png';
  d.addEventListener('click',e=>{if(e.target===d)closePv()});
  if(canShare)d.querySelector('#pvShare').addEventListener('click',async()=>{try{await navigator.share({files:[file]})}catch(e){}});
  document.body.appendChild(d);document.documentElement.style.overflow='hidden'}
