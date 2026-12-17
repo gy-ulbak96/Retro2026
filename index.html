@@ -228,7 +228,7 @@ section.ch{margin-top:28px}
 .mc{white-space:pre-line}
 .mc.goal{font-weight:700;font-size:12.5px;color:#2e2a26;padding:8px 10px}
 .mc.core{font-weight:700;font-size:13px;line-height:1.38;color:#2e2a26;padding:1px}
-.mnote{color:var(--mute);font-size:14px;margin-top:10px}
+.mnote{color:var(--mute);font-size:14px;margin:4px 0 10px}
 .swipe{display:none;color:var(--ink);font-weight:700}@media(max-width:700px){.swipe{display:inline}}
 </style>
 
@@ -785,7 +785,7 @@ function mandala(){
   else{const g=pos.indexOf(b);k=`mandala.goals.${g}.actions.${pos.indexOf(i)}`}
   c+=fill?`<div class="${cl}">${fill}<div class="mt" contenteditable="true" spellcheck="false" data-k="${k}">${esc(getP(R,k))}</div></div>`:`<div class="${cl}" contenteditable="true" spellcheck="false" data-k="${k}">${esc(getP(R,k))}</div>`}
   h+=`<div class="mb">${c}${mlines(b)}</div>`}
- return `<div class="mhead"><span class="w" contenteditable="true" data-k="mandala.word">${esc(m.word)}</span><span class="f">☑ 1월의 첫 걸음: ${ed('mandala.first')}</span></div><div class="scroll"><div class="mgrid" id="cap-man">${h}</div></div><p class="mnote"><span class="swipe">옆으로 밀어서 전체를 볼 수 있어요. </span>모든 칸을 눌러서 고칠 수 있어요. 가운데 세부 목표를 고치면 바깥 칸에도 같이 바뀌어요.</p>`;
+ return `<div class="mhead"><span class="w" contenteditable="true" data-k="mandala.word">${esc(m.word)}</span><span class="f">☑ 1월의 첫 걸음: ${ed('mandala.first')}</span></div><p class="mnote"><span class="swipe">옆으로 밀어서 전체를 볼 수 있어요. </span>모든 칸을 눌러서 고칠 수 있어요. 가운데 세부 목표를 고치면 바깥 칸에도 같이 바뀌어요.</p><div class="scroll"><div class="mgrid" id="cap-man">${h}</div></div>`;
 }
 const BUB={round:'<rect x="4" y="4" width="112" height="58" rx="29"/><path d="M28 58l-10 18 22-14z"/>',cloud:'<path d="M24 72a18 18 0 0 1-6-35 22 22 0 0 1 38-19 22 22 0 0 1 42 5 18 18 0 0 1 4 49z"/>',heart:'<path d="M60 78S4 52 6 26A24 24 0 0 1 60 18a24 24 0 0 1 54 8c2 26-54 52-54 52z"/>',burst:`<polygon points="${(()=>{let p=[];for(let i=0;i<24;i++){const r=i%2?32:42,a=Math.PI/12*i;p.push((60+r*1.35*Math.cos(a)).toFixed(1)+','+(40+r*Math.sin(a)).toFixed(1))}return p.join(' ')})()}"/>`};
 const BK=Object.keys(BUB);
@@ -861,6 +861,28 @@ function renderRes(){
 let h2c=null;
 const loadH2C=()=>h2c||(h2c=new Promise((ok,no)=>{if(window.html2canvas)return ok();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=()=>ok();sc.onerror=()=>{h2c=null;no()};document.head.appendChild(sc)}));
 const NAMES={rcp:'영수증',man:'만다라트',pkg:'스티커팩',gd:'스티커설명서'};
+async function drawMandala(){
+ const g=$('cap-man'),S=2,gr=g.getBoundingClientRect(),W=Math.round(gr.width),H=Math.round(gr.height);
+ try{await Promise.all(['400 11.5px A2Z','700 12.5px A2Z','700 13px A2Z'].map(f=>document.fonts.load(f,'가나다')))}catch(e){}
+ const cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const c=cv.getContext('2d');c.scale(S,S);
+ c.fillStyle='#ffffff';c.fillRect(0,0,W,H);
+ const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ rr(0,0,W,H,6);c.fillStyle='#fffbf2';c.fill();c.save();c.clip();c.fillStyle='rgba(120,90,40,.06)';for(let y=3.5;y<H;y+=7)for(let x=3.5;x<W;x+=7){c.beginPath();c.arc(x,y,1,0,7);c.fill()}c.restore();
+ let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ g.querySelectorAll('.mc').forEach(cell=>{const r=cell.getBoundingClientRect(),x=r.left-gr.left,y=r.top-gr.top,el=cell.querySelector('ellipse');
+  if(el){const cx=x+(+el.getAttribute('cx'))*r.width/86,cy=y+(+el.getAttribute('cy'))*r.height/86,rx=(+el.getAttribute('rx'))*r.width/86,ry=(+el.getAttribute('ry'))*r.height/86,col=el.getAttribute('fill');
+   c.save();c.beginPath();const n=40;for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,k=1+(Math.sin(a*3+rx)*0.025)+(rnd()-.5)*0.035;const px=cx+Math.cos(a)*rx*k,py=cy+Math.sin(a)*ry*k;i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();
+   c.fillStyle=col;c.globalAlpha=.95;c.fill();c.clip();c.globalAlpha=1;c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.28)';
+   for(let i=0;i<260;i++){c.fillRect(cx-rx+rnd()*rx*2,cy-ry+rnd()*ry*2,0.8+rnd()*1.4,0.8)}c.restore()}
+  const mt=cell.querySelector('.mt')||cell,txt=(mt.innerText||mt.textContent||'').trim(),cs=getComputedStyle(mt),fs=parseFloat(cs.fontSize),fw=cs.fontWeight,lh=fs*(parseFloat(cs.lineHeight)/fs||1.3);
+  c.font=`${fw} ${fs}px A2Z, "Gowun Dodum", sans-serif`;c.fillStyle=cs.color;c.textAlign='center';c.textBaseline='middle';
+  const pad=cell.classList.contains('core')?8:cell.classList.contains('goal')?10:8,mw=r.width-pad*2,lines=[];
+  txt.split('\n').forEach(par=>{let cur='';par.split(/\s+/).filter(Boolean).forEach(w=>{const t=cur?cur+' '+w:w;if(c.measureText(t).width<=mw){cur=t}else{if(cur)lines.push(cur);if(c.measureText(w).width<=mw){cur=w}else{let p='';[...w].forEach(ch=>{if(c.measureText(p+ch).width>mw){lines.push(p);p=ch}else p+=ch});cur=p}}});if(cur)lines.push(cur)});
+  const top=y+r.height/2-(lines.length-1)*lh/2;lines.forEach((l,i)=>c.fillText(l,x+r.width/2,top+i*lh))});
+ g.querySelectorAll('.mb').forEach(mb=>{const sv=mb.querySelector('.mlines');if(!sv)return;const r=sv.getBoundingClientRect(),vb=sv.viewBox.baseVal,sx=r.width/vb.width;
+  c.save();c.translate(r.left-gr.left,r.top-gr.top);c.scale(sx,sx);c.lineCap='round';c.lineJoin='round';c.strokeStyle='#4a4038';
+  sv.querySelectorAll('path').forEach((p,i)=>{c.globalAlpha=(+p.getAttribute('opacity')||1);c.lineWidth=(+p.getAttribute('stroke-width')||1.4);c.stroke(new Path2D(p.getAttribute('d')))});c.restore()});
+ return cv}
 async function snap(k,btn){
  const t=btn.textContent;btn.textContent='만드는 중…';btn.disabled=true;
  try{
@@ -869,7 +891,7 @@ async function snap(k,btn){
   await loadH2C();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   document.body.classList.add('capturing');
   const el=$('cap-'+k);
-  const cv=await html2canvas(el,{onclone:doc=>{const W=doc.defaultView;doc.querySelectorAll('#cap-'+k+' svg').forEach(sv=>{const cs=W.getComputedStyle(sv),w=parseFloat(cs.width)||sv.clientWidth,h=parseFloat(cs.height)||sv.clientHeight;if(!w||!h)return;let x=new XMLSerializer().serializeToString(sv);if(!/xmlns=/.test(x.slice(0,200)))x=x.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');x=x.replace(/^<svg([^>]*?) width="[^"]*"/,'<svg$1').replace(/^<svg([^>]*?) height="[^"]*"/,'<svg$1').replace(/^<svg/,`<svg width="${w*2}" height="${h*2}"`);if(sv.closest('.cut,.bub'))x=x.replace(/^<svg([^>]*)>/,'<svg$1><defs><filter id="wo" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#wo)">').replace(/<\/svg>$/,'</g></svg>');const im=doc.createElement('img');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);im.className=sv.getAttribute('class')||'';im.style.cssText=`display:block;width:${w}px;height:${h}px;margin:${cs.margin};position:${cs.position};top:${cs.top};left:${cs.left};right:${cs.right};bottom:${cs.bottom};transform:${cs.transform}`;sv.replaceWith(im)})},scale:2,backgroundColor:k==='rcp'?'#efeef4':k==='gd'?'#fffdf6':'#ffffff',useCORS:true,logging:false,windowWidth:Math.max(document.documentElement.clientWidth,el.scrollWidth+40)});
+  const cv=k==='man'?await drawMandala():await html2canvas(el,{onclone:doc=>{const W=doc.defaultView;doc.querySelectorAll('#cap-'+k+' svg').forEach(sv=>{const cs=W.getComputedStyle(sv),w=parseFloat(cs.width)||sv.clientWidth,h=parseFloat(cs.height)||sv.clientHeight;if(!w||!h)return;let x=new XMLSerializer().serializeToString(sv);if(!/xmlns=/.test(x.slice(0,200)))x=x.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');x=x.replace(/^<svg([^>]*?) width="[^"]*"/,'<svg$1').replace(/^<svg([^>]*?) height="[^"]*"/,'<svg$1').replace(/^<svg/,`<svg width="${w*2}" height="${h*2}"`);if(sv.closest('.cut,.bub'))x=x.replace(/^<svg([^>]*)>/,'<svg$1><defs><filter id="wo" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#wo)">').replace(/<\/svg>$/,'</g></svg>');const im=doc.createElement('img');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);im.className=sv.getAttribute('class')||'';im.style.cssText=`display:block;width:${w}px;height:${h}px;margin:${cs.margin};position:${cs.position};top:${cs.top};left:${cs.left};right:${cs.right};bottom:${cs.bottom};transform:${cs.transform}`;sv.replaceWith(im)})},scale:2,backgroundColor:k==='rcp'?'#efeef4':k==='gd'?'#fffdf6':'#ffffff',useCORS:true,logging:false,windowWidth:Math.max(document.documentElement.clientWidth,el.scrollWidth+40)});
   document.body.classList.remove('capturing');
   const url=cv.toDataURL('image/png');const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
   const fname=`2026-${NAMES[k]}-${String(R.receipt.name||'나').replace(/[^0-9A-Za-z가-힣 _-]/g,'')}.png`;
