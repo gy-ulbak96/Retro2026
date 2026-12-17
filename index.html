@@ -108,6 +108,7 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .pv p{color:var(--mute);font-size:13.5px;margin:10px 0 0}
 .pv .pvx{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center}
 .pv .pvb{display:flex;gap:8px;margin-top:12px;width:100%;max-width:340px}.pv .pvb .btn{flex:1;min-height:48px}
+.pv .pvb a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;-webkit-tap-highlight-color:transparent}
 .capturing .pkg button,.capturing .seal{visibility:hidden}
 .pp{margin-top:20px;border:2px solid var(--ink);border-radius:18px;padding:18px}
 .pp h3{font-size:24px;margin-bottom:6px}
@@ -906,11 +907,12 @@ async function snap(k,btn){
 function preview(url,blob,fname){const old=$('pv');if(old)old.remove();
  const file=blob&&typeof File==='function'?new File([blob],fname||'2026.png',{type:'image/png'}):null;
  const canShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+ const href=blob?URL.createObjectURL(blob):url;
  const d=document.createElement('div');d.id='pv';d.className='pv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<div><button class="pvx" id="pvClose" aria-label="닫기">×</button><img alt="저장할 이미지"><p>${canShare?'아래 버튼을 눌러 사진에 저장하거나, 이미지를 길게 눌러 저장하세요.':'이미지를 길게 누르거나(휴대폰) 오른쪽 클릭해서 저장하세요. 안 되면 새 창에서 열어 저장해요.'}</p><div class="pvb">${canShare?'<button class="btn pink" id="pvShare">사진에 저장</button>':`<a class="btn pink" id="pvOpen" target="_blank" rel="noopener">새 창에서 열기</a>`}<button class="btn ghost" id="pvClose2">닫기</button></div></div>`;
- d.querySelector('img').src=url;const op=d.querySelector('#pvOpen');if(op)op.href=blob?URL.createObjectURL(blob):url;
+ d.innerHTML=`<div><button class="pvx" id="pvClose" aria-label="닫기">×</button><img alt="저장할 이미지"><p><b>다운로드</b>를 누르면 <b class="fn"></b> 파일로 저장돼요.${canShare?' 사진첩에 바로 넣으려면 <b>공유</b>에서 이미지 저장을 눌러요.':''}</p><div class="pvb"><a class="btn pink" id="pvDl">다운로드</a>${canShare?'<button class="btn ghost" id="pvShare">공유</button>':''}<button class="btn ghost" id="pvClose2">닫기</button></div></div>`;
+ d.querySelector('img').src=url;d.querySelector('.fn').textContent=fname||'';const a=d.querySelector('#pvDl');a.href=href;a.download=fname||'2026.png';
  d.addEventListener('click',e=>{if(e.target===d)closePv()});
- if(canShare)d.querySelector('#pvShare').addEventListener('click',async()=>{try{await navigator.share({files:[file],title:fname})}catch(e){}});
+ if(canShare)d.querySelector('#pvShare').addEventListener('click',async()=>{try{await navigator.share({files:[file]})}catch(e){}});
  document.body.appendChild(d);document.documentElement.style.overflow='hidden'}
 function closePv(){const d=$('pv');if(d)d.remove();document.documentElement.style.overflow=''}
 
