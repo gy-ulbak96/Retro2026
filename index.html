@@ -102,10 +102,12 @@ details.more summary{cursor:pointer;color:var(--mute);padding:8px 0}
 .sh2 .btn{flex:none}
 .capw{padding:16px 6px}
 .again{text-align:center;padding:40px 0 20px;border-top:1px solid var(--line)}
-.pv{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
-.pv>div{background:var(--bg);border-radius:18px;padding:14px;max-width:min(560px,100%);max-height:100%;overflow:auto;text-align:center}
-.pv img{max-width:100%;height:auto;display:block;border-radius:10px}
-.pv p{color:var(--mute);font-size:14px}
+.pv{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:12px}
+.pv>div{position:relative;background:var(--bg);border-radius:18px;padding:52px 14px 14px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;box-sizing:border-box}
+.pv img{max-width:100%;max-height:calc(100dvh - 230px);width:auto;height:auto;object-fit:contain;display:block;border-radius:10px;-webkit-touch-callout:default}
+.pv p{color:var(--mute);font-size:13.5px;margin:10px 0 0}
+.pv .pvx{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center}
+.pv .pvb{display:flex;gap:8px;margin-top:12px;width:100%;max-width:340px}.pv .pvb .btn{flex:1;min-height:48px}
 .capturing .pkg button,.capturing .seal{visibility:hidden}
 .pp{margin-top:20px;border:2px solid var(--ink);border-radius:18px;padding:18px}
 .pp h3{font-size:24px;margin-bottom:6px}
@@ -170,6 +172,7 @@ section.ch{margin-top:28px}
 .ln .d{flex:1;border-bottom:2px dotted #c5c5c5;min-width:14px;transform:translateY(-4px)}
 .ln .r{text-align:end;color:#444}
 .ln.st{display:block;margin:2px 0 8px}.ln.st .d{display:none}.ln.st>span:first-child{display:block;font-weight:700}.ln.st .r{display:block;text-align:left;padding-left:1.2em;color:#555;font-size:13px;line-height:1.45}
+.ln .r{white-space:pre-line}
 .bar{display:grid;grid-template-columns:4.6em minmax(0,1fr) 2.8em;gap:6px;align-items:center;font-size:13px}
 .bar span:nth-child(2){height:10px;background:#eee;border-radius:3px;overflow:hidden}
 .bar span:nth-child(2) b{display:block;height:100%}
@@ -585,7 +588,8 @@ document.addEventListener('click',e=>{
  if(b.id==='againYes'||b.id==='wipe'){again=false;A={};R=null;src='';open=false;peek=false;tab=0;['a','r','src'].forEach(k=>{try{localStorage.removeItem('yr26:'+k)}catch(e){}});step=0;$('hero').classList.remove('hidden');$('steps').classList.add('hidden');$('form').classList.add('hidden');$('res').classList.add('hidden');save();window.scrollTo({top:0});return}
  if(d.dl){snap(d.dl,b);return}
  if(d.tab!==undefined){showTab(+d.tab,true);return}
- if(b.id==='pvClose'){$('pv').remove();return}
+ if(b.id==='pvClose'||b.id==='pvClose2'){closePv();return}
+ if(b.id==='pvShare')return;
 });
 
 /* local analysis */
@@ -671,7 +675,7 @@ function fin(r){
  const g=(A.q21||[]).filter(x=>x.t);
  r.type=r.type||{};r.type.noun=r.type.noun||NOUN[(A.q22||[])[0]]||'기록가';
  r.receipt=r.receipt||{};const rc=r.receipt;
- ['best','misses','refunds','canceled','recommend','regrets'].forEach(k=>rc[k]=Array.isArray(rc[k])?rc[k]:[]);if(!rc.regrets.length&&A.q14b)rc.regrets=[{item:short(A.q14b,12),note:'다음엔 조금 다르게 골라 봐요'}];
+ ['best','misses','refunds','canceled','recommend','regrets'].forEach(k=>rc[k]=Array.isArray(rc[k])?rc[k]:[]);rc.misses.forEach(m=>{if(m&&m.note)m.note=String(m.note).replace(/(\S)\s*[·,]?\s*(힘듦\s*[●○]+)/,'$1\n$2')});if(!rc.regrets.length&&A.q14b)rc.regrets=[{item:short(A.q14b,12),note:'다음엔 조금 다르게 골라 봐요'}];
  rc.name=rc.name||A.name||'나';rc.newItems=rc.newItems||split(A.q11);rc.time=A.q18||[];rc.total=rc.total||A.q111||(r.type&&r.type.mod?`${r.type.mod} 한 해`:'');rc.lesson=rc.lesson??(A.q27||'');rc.who=rc.who??(A.q110||'');rc.msg=rc.msg??(A.q110m||'');
  rc.rate=g.length?Math.round(g.reduce((a,x)=>a+x.p,0)/g.length):null;rc.stars=A.q111s||0;
  r.insights=(Array.isArray(r.insights)?r.insights:[]).map(x=>({...x,suggest:String(x.suggest||'').replace(/\s*\(?만다라트\s*[①-⑧0-9,\s]*\)?/g,'').trim()}));
@@ -872,12 +876,21 @@ async function snap(k,btn){
   let saved=false;
   if(!EXT){try{const dl=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]);if(dl){await dl.save({filename:fname,data:blob});saved=true}}catch(e){}}
   else if(!matchMedia('(pointer:coarse)').matches){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();saved=true}
-  if(!saved)preview(url);
+  if(!saved)preview(url,blob,fname);
   btn.textContent=saved?'저장했어요':'이미지 저장';
  }catch(e){document.body.classList.remove('capturing');btn.textContent='다시 시도';console.error(e)}
  btn.disabled=false;setTimeout(()=>{if(btn.isConnected)btn.textContent=t},2500);
 }
-function preview(url){const d=document.createElement('div');d.id='pv';d.className='pv';d.innerHTML=`<div><img alt="저장할 이미지"><p>이미지를 길게 누르거나(휴대폰) 오른쪽 클릭해서 저장하세요.</p><button class="btn" id="pvClose">닫기</button></div>`;d.querySelector('img').src=url;document.body.appendChild(d)}
+function preview(url,blob,fname){const old=$('pv');if(old)old.remove();
+ const file=blob&&typeof File==='function'?new File([blob],fname||'2026.png',{type:'image/png'}):null;
+ const canShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+ const d=document.createElement('div');d.id='pv';d.className='pv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<div><button class="pvx" id="pvClose" aria-label="닫기">×</button><img alt="저장할 이미지"><p>${canShare?'아래 버튼을 눌러 사진에 저장하거나, 이미지를 길게 눌러 저장하세요.':'이미지를 길게 누르거나(휴대폰) 오른쪽 클릭해서 저장하세요. 안 되면 새 창에서 열어 저장해요.'}</p><div class="pvb">${canShare?'<button class="btn pink" id="pvShare">사진에 저장</button>':`<a class="btn pink" id="pvOpen" target="_blank" rel="noopener">새 창에서 열기</a>`}<button class="btn ghost" id="pvClose2">닫기</button></div></div>`;
+ d.querySelector('img').src=url;const op=d.querySelector('#pvOpen');if(op)op.href=blob?URL.createObjectURL(blob):url;
+ d.addEventListener('click',e=>{if(e.target===d)closePv()});
+ if(canShare)d.querySelector('#pvShare').addEventListener('click',async()=>{try{await navigator.share({files:[file],title:fname})}catch(e){}});
+ document.body.appendChild(d);document.documentElement.style.overflow='hidden'}
+function closePv(){const d=$('pv');if(d)d.remove();document.documentElement.style.overflow=''}
 
 /* 그림 파일 확인: images 폴더에 있는 파일만 그림으로 바꿔 그려요 */
 {const ps=[];Object.values(AID).forEach(a=>{ps.push(IP.body(a),IP.hand(a));Object.keys(FACE).forEach(f=>ps.push(IP.face(a,f)))});Object.keys(PR).forEach(p=>ps.push(IP.prop(p),IP.propbg(p)));Object.keys(BG).forEach(b=>ps.push(IP.bg(b)));
@@ -886,6 +899,7 @@ function preview(url){const d=document.createElement('div');d.id='pv';d.classNam
 /* restore */
 if(EXT)$('heroP').textContent='질문에 답하고 만들어진 프롬프트를 쓰는 AI에 넣으면, 한 해를 정리한 결과가 나와요.';
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('pv')){closePv();return}
  if(e.key!=='Enter'||e.isComposing||e.keyCode===229||e.shiftKey||e.altKey||e.metaKey||e.ctrlKey)return;
  const t=e.target;if(t.id==='ppIn'||t.id==='ppText'||t.isContentEditable||t.tagName==='BUTTON'||t.tagName==='A'||t.closest&&t.closest('summary'))return;
  if(!$('hero').classList.contains('hidden')){e.preventDefault();$('goStart').click();return}
