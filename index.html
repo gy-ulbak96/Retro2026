@@ -184,12 +184,12 @@ section.ch{margin-top:28px}
 <style>
 .imap{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:16px}
 .imap h3{font-size:20px;margin-bottom:10px}
-.pies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 12px}
-.pie{margin:0}.pie svg{width:100%;max-width:170px;display:block;margin:0 auto;transform:rotate(0)}
-.pie .pt{font:700 6px/1 "GyeonggiTitle",sans-serif;fill:#2e2a26}
-.plg{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
-.plg li{display:grid;grid-template-columns:10px 1fr auto auto;gap:6px;align-items:center;font-size:13.5px}
-.plg i{width:10px;height:10px;border-radius:50%}.plg b{font-weight:700}.plg em{font-style:normal;color:var(--mute);font-size:12.5px}
+.pies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:4px 0 2px}
+.pcol svg{width:100%;max-width:160px;display:block;margin:0 auto}
+.pcol .pt{font:700 6px/1 "GyeonggiTitle",sans-serif;fill:#2e2a26}
+.plg{list-style:none;padding:0;margin:12px 0 0}
+.plg li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.plg i{width:10px;height:10px;border-radius:50%}.plg b{font-weight:700}
 .ir{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin:5px 0}
 .ir .b{height:14px;border-radius:7px;background:var(--line);overflow:hidden;position:relative}
 .ir .b b{display:block;height:100%;border-radius:7px}
@@ -752,11 +752,12 @@ function receipt(){
  </div>`;
 }
 function imap(){
- const ks=TOP.filter(k=>R.topics[k]||R.next[k]).sort((x,y)=>(R.topics[y]-R.topics[x])||(R.next[y]-R.next[x]));
- const pie=(o,lab)=>{const tot=ks.reduce((a,k)=>a+(+o[k]||0),0)||1;let acc=0;const segs=ks.filter(k=>o[k]>0).map(k=>{const v=o[k]/tot*100,g=ks.filter(k=>o[k]>0).length>1?0.8:0,d=`<circle r="15.915" cx="21" cy="21" fill="none" stroke="${COL[k]}" stroke-width="7.5" stroke-dasharray="${Math.max(v-g,0.01).toFixed(2)} ${(100-Math.max(v-g,0.01)).toFixed(2)}" stroke-dashoffset="${(25-acc).toFixed(2)}"/>`;acc+=v;return d}).join('');
-  return `<figure class="pie"><svg viewBox="0 0 42 42" role="img" aria-label="${lab} 관심 비율"><circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--line)" stroke-width="7.5"/>${segs}<text x="21" y="22.6" text-anchor="middle" class="pt">${lab}</text></svg></figure>`};
- return `<div class="imap"><h3>관심 지도: 올해와 내년</h3><div class="pies">${pie(R.topics,'2026')}${pie(R.next,'2027')}</div><ul class="plg">${ks.map(k=>`<li><i style="background:${COL[k]}"></i><span>${k}</span><b>${R.topics[k]}%</b><em>→ ${R.next[k]}%</em></li>`).join('')}</ul></div>`;
+ const col=(o,lab)=>{const ks=TOP.filter(k=>o[k]>0).sort((x,y)=>o[y]-o[x]);const tot=ks.reduce((a,k)=>a+(+o[k]||0),0)||1;let acc=0;const g=ks.length>1?0.8:0;
+  const segs=ks.map(k=>{const v=o[k]/tot*100,w=Math.max(v-g,0.01),d=`<circle r="15.915" cx="21" cy="21" fill="none" stroke="${COL[k]}" stroke-width="7.5" stroke-dasharray="${w.toFixed(2)} ${(100-w).toFixed(2)}" stroke-dashoffset="${(25-acc).toFixed(2)}"/>`;acc+=v;return d}).join('');
+  return `<div class="pcol"><svg viewBox="0 0 42 42" role="img" aria-label="${lab} 관심 비율"><circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--line)" stroke-width="7.5"/>${segs}<text x="21" y="22.6" text-anchor="middle" class="pt">${lab}</text></svg><ol class="plg">${ks.length?ks.map(k=>`<li><i style="background:${COL[k]}"></i><span>${k}</span><b>${o[k]}%</b></li>`).join(''):'<li><span>-</span></li>'}</ol></div>`};
+ return `<div class="imap"><h3>관심 지도: 올해와 내년</h3><div class="pies">${col(R.topics,'2026')}${col(R.next,'2027')}</div></div>`;
 }
+
 
 const MSEED={v:11};const mr=()=>{MSEED.v=(MSEED.v*16807)%2147483647;return MSEED.v/2147483647};
 const mline=(x0,y0,x1,y1)=>{const n=Math.max(3,Math.round(Math.hypot(x1-x0,y1-y0)/18)),nx=-(y1-y0),ny=x1-x0,L=Math.hypot(nx,ny);let dr=0,d=`M${(x0+(mr()-.5)*4).toFixed(1)} ${(y0+(mr()-.5)*4).toFixed(1)}`;for(let i=1;i<=n;i++){dr=dr*.6+(mr()-.5)*2.2;const t=i/n;d+=`L${(x0+(x1-x0)*t+nx/L*dr).toFixed(1)} ${(y0+(y1-y0)*t+ny/L*dr).toFixed(1)}`}return d};
